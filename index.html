@@ -247,7 +247,7 @@
                 <span>Sobre Nós</span>
                 <i class="fa-solid fa-arrow-right text-xs text-slate-500"></i>
             </button>
-            <button onclick="fecharMenuLateral(); abrirModalParaEstabelecimentos();" class="w-full text-left px-4 py-3 rounded-xl hover:bg-slate-900 font-semibold text-sm flex items-center justify-between transition text-slate-300">
+            <button onclick="fecharMenuLateral(); abrirPaginaParceiros();" class="w-full text-left px-4 py-3 rounded-xl hover:bg-slate-900 font-semibold text-sm flex items-center justify-between transition text-slate-300">
                 <span>Para Estabelecimentos</span>
                 <i class="fa-solid fa-arrow-right text-xs text-slate-500"></i>
             </button>
@@ -300,21 +300,25 @@
         </div>
     </div>
 
-    <!-- MODAL PARA ESTABELECIMENTOS -->
-    <div id="modal-para-estabelecimentos" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-        <div class="bg-white rounded-3xl w-full max-w-xl max-h-[90vh] overflow-y-auto shadow-2xl relative my-auto">
-            <button onclick="fecharModalParaEstabelecimentos()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition">
-                <i class="fa-solid fa-xmark text-sm"></i>
+    <!-- PÁGINA DEDICADA PARA ESTABELECIMENTOS (?parceiros) -->
+    <section id="tela-pagina-parceiros" class="hidden max-w-3xl mx-auto w-full px-3 sm:px-4 py-6 sm:py-8 flex-grow">
+        <div class="mb-4">
+            <button type="button" onclick="fecharPaginaParceiros()" class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 hover:text-blue-600 bg-white border border-slate-200 px-3.5 py-2 rounded-xl shadow-sm transition">
+                <i class="fa-solid fa-arrow-left"></i> Voltar para a Vitrine
             </button>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl overflow-hidden">
             <div class="bg-gradient-to-r from-blue-700 to-indigo-800 text-white p-6 sm:p-8 text-center relative overflow-hidden">
                 <span class="inline-block bg-emerald-400 text-slate-950 font-extrabold text-[10px] uppercase tracking-wider px-3 py-1 rounded-full mb-3 shadow-sm">
                     Sua Página de Venda Própria
                 </span>
-                <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Zero Comissão sobre suas Vendas</h2>
+                <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Zero Comissão sobre suas Vendas</h1>
                 <p class="text-blue-100 text-xs sm:text-sm mt-1 max-w-md mx-auto">
                     Descubra como colocar seu estabelecimento no guia líder de Blumenau e faturar mais mantendo 100% do lucro do seu delivery.
                 </p>
             </div>
+
             <div class="p-6 sm:p-8 space-y-5">
                 <div class="bg-gradient-to-r from-amber-50 to-orange-50 border-2 border-amber-400 rounded-2xl p-4 sm:p-5 relative shadow-sm">
                     <div class="flex items-center justify-between gap-2 mb-2">
@@ -325,9 +329,9 @@
                             Vagas Limitadas
                         </span>
                     </div>
-                    <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
+                    <h2 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
                         Os 15 primeiros estabelecimentos pagam apenas <span class="text-emerald-700 underline decoration-emerald-400 decoration-2">R$ 29,90/mês</span> para sempre!
-                    </h3>
+                    </h2>
                     <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">
                         Garanta sua vaga de parceiro fundador com valor congelado enquanto mantiver sua assinatura ativa. Após os 15 primeiros, o plano regular passa para <strong class="text-slate-900">R$ 79,90/mês</strong>.
                     </p>
@@ -336,12 +340,12 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                     <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 space-y-2">
                         <div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold"><i class="fa-solid fa-percent"></i></div>
-                        <h4 class="font-extrabold text-slate-900 text-sm">Zero Comissão</h4>
+                        <h3 class="font-extrabold text-slate-900 text-sm">Zero Comissão</h3>
                         <p class="text-slate-600">Todo o lucro do pedido vai direto para o seu caixa. Sem taxas de 12% a 30% por venda.</p>
                     </div>
                     <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 space-y-2">
                         <div class="w-8 h-8 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold"><i class="fa-solid fa-basket-shopping"></i></div>
-                        <h4 class="font-extrabold text-slate-900 text-sm">Cardápio Ilimitado</h4>
+                        <h3 class="font-extrabold text-slate-900 text-sm">Cardápio Ilimitado</h3>
                         <p class="text-slate-600">Cadastre pratos, produtos, adicionais, fotos e seções personalizadas sem limite de itens.</p>
                     </div>
                 </div>
@@ -384,7 +388,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </section>
 
     <!-- MODAL CONTATO -->
     <div id="modal-contato" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden flex items-center justify-center p-4 overflow-y-auto">
@@ -542,7 +546,7 @@
             </form>
             <div class="mt-6 pt-4 border-t border-slate-100 text-center">
                 <p class="text-[11px] text-slate-500">Quer cadastrar seu restaurante, adega ou pesqueiro?</p>
-                <button onclick="voltarParaSitePublico(); abrirModalParaEstabelecimentos();" class="text-xs font-bold text-emerald-600 hover:text-emerald-700 mt-1 inline-block">
+                <button onclick="abrirPaginaParceiros()" class="text-xs font-bold text-emerald-600 hover:text-emerald-700 mt-1 inline-block">
                     Conhecer o plano sem comissão →
                 </button>
             </div>
@@ -1228,7 +1232,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="container-lojas-destaque"></div>
                 
                 <div class="mt-4">
-                    <div onclick="abrirModalParaEstabelecimentos()" class="card-transition bg-gradient-to-r from-blue-700 to-indigo-800 text-white rounded-2xl p-4 shadow-sm hover:shadow-md cursor-pointer border border-blue-500/30">
+                    <div onclick="abrirPaginaParceiros()" class="card-transition bg-gradient-to-r from-blue-700 to-indigo-800 text-white rounded-2xl p-4 shadow-sm hover:shadow-md cursor-pointer border border-blue-500/30">
                         <div class="flex items-center justify-between gap-3 mb-2">
                             <div class="flex items-center gap-3 min-w-0">
                                 <div class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-white text-base shrink-0 shadow-inner">
@@ -1402,7 +1406,7 @@
             <div class="border-t border-slate-900 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
                 <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-medium">
                     <button onclick="abrirModalSobre()" class="hover:text-white transition-colors">Sobre Nós</button>
-                    <button onclick="abrirModalParaEstabelecimentos()" class="hover:text-white transition-colors">Para Estabelecimentos</button>
+                    <button onclick="abrirPaginaParceiros()" class="hover:text-white transition-colors">Para Estabelecimentos</button>
                     <button onclick="abrirModalContato()" class="hover:text-white transition-colors">Contato</button>
                     <button onclick="abrirModalDuvidas()" class="hover:text-white transition-colors">Dúvidas Frequentes</button>
                     <button onclick="abrirModalTermos()" class="hover:text-white transition-colors">Termos de Uso</button>
@@ -1507,18 +1511,17 @@
         import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
         import { getFirestore, collection, addDoc, getDocs, doc, getDoc, setDoc, updateDoc, deleteDoc, increment } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-        // Garante que nenhuma chave de bypass/acesso legado do suporte fique ativa no navegador
         localStorage.removeItem('adminLojaLogadaId');
 
         const firebaseConfig = {
-  apiKey: "AIzaSyCdib2txADSC-ZVE7SNKpHO43NV3YPq-KA",
-  authDomain: "acha-blumenau-delivery.firebaseapp.com",
-  projectId: "acha-blumenau-delivery",
-  storageBucket: "acha-blumenau-delivery.firebasestorage.app",
-  messagingSenderId: "846639793760",
-  appId: "1:846639793760:web:91ff41c67d4e5e0dbaa505",
-  measurementId: "G-TFQY3F1TEM"
-};
+            apiKey: "AIzaSyCdib2txADSC-ZVE7SNKpHO43NV3YPq-KA",
+            authDomain: "acha-blumenau-delivery.firebaseapp.com",
+            projectId: "acha-blumenau-delivery",
+            storageBucket: "acha-blumenau-delivery.firebasestorage.app",
+            messagingSenderId: "846639793760",
+            appId: "1:846639793760:web:91ff41c67d4e5e0dbaa505",
+            measurementId: "G-TFQY3F1TEM"
+        };
 
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
@@ -1579,6 +1582,74 @@
             "Salto Weissbach", "Testo Salto", "Velha", "Velha Central", "Velha Grande", 
             "Victor Konder", "Vila Formosa", "Vila Nova", "Vorstadt"
         ];
+
+        function atualizarParametroUrl(chave, valorOuNull) {
+            const url = new URL(window.location.href);
+            if (valorOuNull === null || valorOuNull === undefined) {
+                url.searchParams.delete(chave);
+            } else {
+                url.searchParams.set(chave, valorOuNull);
+            }
+            const novaBusca = url.searchParams.toString();
+            const novoDestino = `${url.pathname}${novaBusca ? '?' + novaBusca : ''}`;
+            const destinoAtual = `${window.location.pathname}${window.location.search}`;
+            if (novoDestino !== destinoAtual) {
+                history.pushState({ rota: novoDestino }, '', novoDestino);
+            }
+        }
+
+        function atualizarBadgeVagasParceiros() {
+            const badgeVagas = document.getElementById('badge-vagas-restantes-modal');
+            if (!badgeVagas) return;
+            const totalLojas = lojasData.length;
+            const restantes = Math.max(0, 15 - totalLojas);
+            if (restantes > 0) {
+                badgeVagas.innerText = restantes === 1 ? 'Última vaga!' : `Restam ${restantes} vagas de 15`;
+            } else {
+                badgeVagas.innerText = 'Lote de 15 vagas encerrado';
+            }
+        }
+
+        function exibirPaginaParceirosSemAlterarHistory() {
+            atualizarBadgeVagasParceiros();
+            document.getElementById('site-header')?.classList.add('hidden');
+            document.getElementById('site-main-content')?.classList.add('hidden');
+            document.getElementById('tela-login-lojista')?.classList.add('hidden');
+            document.getElementById('tela-painel-lojista')?.classList.add('hidden');
+            document.getElementById('tela-pagina-indicacao-convite')?.classList.add('hidden');
+            document.getElementById('tela-pagina-parceiros')?.classList.remove('hidden');
+        }
+
+        window.abrirPaginaParceiros = () => {
+            atualizarParametroUrl('parceiros', '');
+            exibirPaginaParceirosSemAlterarHistory();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        window.fecharPaginaParceiros = () => {
+            atualizarParametroUrl('parceiros', null);
+            document.getElementById('tela-pagina-parceiros')?.classList.add('hidden');
+            document.getElementById('site-header')?.classList.remove('hidden');
+            document.getElementById('site-main-content')?.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        window.addEventListener('popstate', () => {
+            const params = new URLSearchParams(window.location.search);
+            if (params.has('parceiros')) {
+                exibirPaginaParceirosSemAlterarHistory();
+            } else {
+                document.getElementById('tela-pagina-parceiros')?.classList.add('hidden');
+                if (!document.getElementById('tela-painel-lojista')?.classList.contains('hidden')) {
+                    document.getElementById('site-header')?.classList.add('hidden');
+                } else {
+                    document.getElementById('site-header')?.classList.remove('hidden');
+                    if (document.getElementById('tela-login-lojista')?.classList.contains('hidden')) {
+                        document.getElementById('site-main-content')?.classList.remove('hidden');
+                    }
+                }
+            }
+        });
 
         function normalizarTagsLoja(tags) {
             if (!Array.isArray(tags)) return [];
@@ -1705,7 +1776,6 @@
             return { temSelo: false, html: '' };
         }
 
-        // --- FUNÇÕES DE CATEGORIA DO ESTABELECIMENTO ("OUTROS") E TAGS ---
         function lerTagsFormularioLoja() {
             try {
                 const raw = document.getElementById('cfgTagsLoja')?.value || '[]';
@@ -1947,6 +2017,7 @@
                 carregarPerfilLojaBio();
                 atualizarContadorFavoritos();
                 atualizarBotaoFlutuanteSacola();
+                atualizarBadgeVagasParceiros();
 
                 if (codigoIndicacaoAtual && !document.getElementById('tela-pagina-indicacao-convite').classList.contains('hidden')) {
                     const lojaInd = lojasData.find(l => l.id === codigoIndicacaoAtual);
@@ -1970,20 +2041,8 @@
         window.abrirModalSobre = () => { document.getElementById('modal-sobre').classList.remove('hidden'); };
         window.fecharModalSobre = () => { document.getElementById('modal-sobre').classList.add('hidden'); };
         
-        window.abrirModalParaEstabelecimentos = () => { 
-            const badgeVagas = document.getElementById('badge-vagas-restantes-modal');
-            if (badgeVagas) {
-                const totalLojas = lojasData.length;
-                const restantes = Math.max(0, 15 - totalLojas);
-                if (restantes > 0) {
-                    badgeVagas.innerText = restantes === 1 ? 'Última vaga!' : `Restam ${restantes} vagas de 15`;
-                } else {
-                    badgeVagas.innerText = 'Lote de 15 vagas encerrado';
-                }
-            }
-            document.getElementById('modal-para-estabelecimentos').classList.remove('hidden');
-        };
-        window.fecharModalParaEstabelecimentos = () => { document.getElementById('modal-para-estabelecimentos').classList.add('hidden'); };
+        window.abrirModalParaEstabelecimentos = () => { abrirPaginaParceiros(); };
+        window.fecharModalParaEstabelecimentos = () => { fecharPaginaParceiros(); };
 
         window.abrirModalContato = () => { document.getElementById('modal-contato').classList.remove('hidden'); };
         window.fecharModalContato = () => { document.getElementById('modal-contato').classList.add('hidden'); };
@@ -1996,22 +2055,12 @@
 
         let codigoIndicacaoAtual = '';
 
-        window.addEventListener('DOMContentLoaded', () => {
-            localStorage.removeItem('adminLojaLogadaId');
-            localStorage.removeItem('acha_delivery_indicado_por');
-            const urlParams = new URLSearchParams(window.location.search);
-            const codigoInd = urlParams.get('ind');
-            if (codigoInd) {
-                codigoIndicacaoAtual = codigoInd;
-                abrirPaginaIndicacaoConvite(codigoInd);
-            }
-        });
-
         window.abrirPaginaIndicacaoConvite = (codigoInd) => {
             const idInd = codigoInd || codigoIndicacaoAtual || '';
             document.getElementById('site-main-content').classList.add('hidden');
             document.getElementById('tela-login-lojista').classList.add('hidden');
             document.getElementById('tela-painel-lojista').classList.add('hidden');
+            document.getElementById('tela-pagina-parceiros').classList.add('hidden');
             document.getElementById('tela-pagina-indicacao-convite').classList.remove('hidden');
 
             const lojaInd = idInd ? lojasData.find(l => l.id === idInd) : null;
@@ -2064,8 +2113,8 @@
                     whatsapp: whats.replace(/\D/g, ''),
                     bairro: bairro,
                     endereco: `${bairro}, Blumenau - SC`,
-                    cep: "89010-000",
-                    taxaKm: "2.50",
+                    cep: "",
+                    taxaKm: "",
                     horario: "18:00 - 23:30",
                     instagram: "@delivery",
                     descricao: "Bem-vindo ao nosso cardápio oficial!",
@@ -2135,8 +2184,8 @@
                     whatsapp: whats.replace(/\D/g, ''),
                     bairro: bairro,
                     endereco: `${bairro}, Blumenau - SC`,
-                    cep: "89010-000",
-                    taxaKm: "2.50",
+                    cep: "",
+                    taxaKm: "",
                     horario: "18:00 - 23:30",
                     instagram: "@delivery",
                     descricao: "Bem-vindo ao nosso cardápio oficial!",
@@ -2179,7 +2228,7 @@
 *Bairro:* ${bairro}`;
 
             window.open(`https://wa.me/554797735889?text=${encodeURIComponent(mensagem)}`, '_blank');
-            fecharModalParaEstabelecimentos();
+            fecharPaginaParceiros();
             showToast("Solicitação enviada! Redirecionando para o WhatsApp...");
         };
 
@@ -2401,7 +2450,6 @@
             }
         }
 
-        // O painel do lojista só fica acessível quando há autenticação real no Firebase Auth
         onAuthStateChanged(auth, async (user) => {
             usuarioLogado = user;
             if (user) {
@@ -2421,8 +2469,8 @@
                     nome: user.email.split('@')[0].toUpperCase(),
                     bairro: "Centro",
                     endereco: "Blumenau - SC",
-                    cep: "89010-000",
-                    taxaKm: "2.50",
+                    cep: "",
+                    taxaKm: "",
                     horario: "18:00 - 23:30",
                     whatsapp: "5547999999999",
                     instagram: "@meudeliverys",
@@ -2452,30 +2500,37 @@
         }
 
         window.addEventListener('DOMContentLoaded', async () => {
-    localStorage.removeItem('adminLojaLogadaId');
-    popularSelectCategoriaEstabelecimento();
-    await sincronizarBancoDeDados();
-    const urlParams = new URLSearchParams(window.location.search);
+            localStorage.removeItem('adminLojaLogadaId');
+            localStorage.removeItem('acha_delivery_indicado_por');
+            popularSelectCategoriaEstabelecimento();
+            await sincronizarBancoDeDados();
 
-    if (urlParams.get('painel') === '1') {
-        document.getElementById('site-main-content')?.classList.add('hidden');
-        document.getElementById('tela-painel-lojista')?.classList.add('hidden');
-        document.getElementById('tela-login-lojista')?.classList.remove('hidden');
+            const urlParams = new URLSearchParams(window.location.search);
+            const codigoInd = urlParams.get('ind');
 
-        const emailParam = urlParams.get('email');
-        const campoEmailLogin = document.querySelector('#tela-login-lojista input[type="email"]');
-        if (emailParam && campoEmailLogin) {
-            campoEmailLogin.value = emailParam;
-        }
-    } else {
-        const lojaUrl = urlParams.get('loja');
-        if (lojaUrl && lojasData.some(l => l.id === lojaUrl)) {
-            abrirLojaPerfil(lojaUrl);
-        }
-    }
-});
+            if (codigoInd) {
+                codigoIndicacaoAtual = codigoInd;
+                abrirPaginaIndicacaoConvite(codigoInd);
+            } else if (urlParams.has('parceiros')) {
+                exibirPaginaParceirosSemAlterarHistory();
+            } else if (urlParams.get('painel') === '1') {
+                document.getElementById('site-main-content')?.classList.add('hidden');
+                document.getElementById('tela-painel-lojista')?.classList.add('hidden');
+                document.getElementById('tela-login-lojista')?.classList.remove('hidden');
 
-        
+                const emailParam = urlParams.get('email');
+                const campoEmailLogin = document.querySelector('#tela-login-lojista input[type="email"]');
+                if (emailParam && campoEmailLogin) {
+                    campoEmailLogin.value = emailParam;
+                }
+            } else {
+                const lojaUrl = urlParams.get('loja');
+                if (lojaUrl && lojasData.some(l => l.id === lojaUrl)) {
+                    abrirLojaPerfil(lojaUrl);
+                }
+            }
+        });
+
         window.selecionarFotoRapida = (url, btnElement) => {
             document.getElementById('prodImage').value = url;
             document.getElementById('prodImageUrlInput').value = ""; 
@@ -2825,6 +2880,8 @@
         };
 
         window.irParaLoginLojista = () => {
+            atualizarParametroUrl('parceiros', null);
+            document.getElementById('tela-pagina-parceiros')?.classList.add('hidden');
             document.getElementById('site-header').classList.add('hidden');
             document.getElementById('site-main-content').classList.add('hidden');
             document.getElementById('tela-painel-lojista').classList.add('hidden');
@@ -2837,6 +2894,8 @@
         };
 
         window.voltarParaSitePublico = () => {
+            atualizarParametroUrl('parceiros', null);
+            document.getElementById('tela-pagina-parceiros')?.classList.add('hidden');
             document.getElementById('tela-login-lojista').classList.add('hidden');
             document.getElementById('tela-painel-lojista').classList.add('hidden');
             document.getElementById('site-header').classList.remove('hidden');
@@ -3539,212 +3598,324 @@
 
             const idsVinculados = p.gruposIds || [];
             const gruposDoPrato = gruposBancoLoja.filter(g => idsVinculados.includes(g.id));
-            const adicionaisMarcadosNomes = itemExistenteParaEditar && itemExistenteParaEditar.adicionais ? itemExistenteParaEditar.adicionais.map(ad => ad.nome) : [];
+            const adicionaisMarcadosNomes = itemExistenteParaEditar && itemExistenteParaEditar.adicionais ? itemExistenteParaEditar.adicionais.map(a => a.nome) : [];
 
-            if (gruposDoPrato.length > 0) {
-                gruposDoPrato.forEach(g => {
-                    const divG = document.createElement('div');
-                    divG.className = "bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5 grupo-adicional-bloco";
-                    divG.setAttribute('data-grupo-id', g.id);
-                    divG.setAttribute('data-min', g.min !== undefined ? g.min : 0);
-                    divG.setAttribute('data-max', g.max !== undefined ? g.max : 1);
-                    divG.setAttribute('data-titulo', g.titulo);
+            gruposDoPrato.forEach(grupo => {
+                const min = grupo.min !== undefined ? grupo.min : 0;
+                const max = grupo.max !== undefined ? grupo.max : 1;
+                const obrigatorio = min > 0;
+                const inputType = max === 1 ? 'radio' : 'checkbox';
+                const inputName = `grupo_${grupo.id}`;
 
-                    let subTextoRegra = "";
-                    const min = g.min !== undefined ? g.min : 0;
-                    const max = g.max !== undefined ? g.max : 1;
-                    if (min > 0 && max === 1) {
-                        subTextoRegra = `<span class="text-[10px] font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded">Obrigatório (Escolha 1)</span>`;
-                    } else if (min > 0) {
-                        subTextoRegra = `<span class="text-[10px] font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded">Escolha de ${min} a ${max}</span>`;
-                    } else {
-                        subTextoRegra = `<span class="text-[10px] font-bold text-slate-500 bg-slate-200 px-2 py-0.5 rounded">Opcional (Até ${max})</span>`;
-                    }
-                    
-                    let htmlOpcoes = g.opcoes.map(op => {
-                        const checkedAttr = adicionaisMarcadosNomes.includes(op.nome) ? 'checked' : '';
-                        return `
-                            <label class="flex items-center justify-between p-2 rounded-xl hover:bg-white cursor-pointer transition border border-transparent hover:border-slate-200">
-                                <div class="flex items-center gap-2.5">
-                                    <input type="checkbox" name="grupo_item_${g.id}" value="${op.nome}" data-preco="${op.preco}" ${checkedAttr} onchange="recalcularTotalModal()" class="w-4 h-4 text-blue-600 rounded border-slate-300 focus:ring-blue-500">
-                                    <span class="text-xs font-semibold text-slate-800">${op.nome}</span>
-                                </div>
-                                <span class="text-xs font-extrabold text-emerald-600">+ R$ ${op.preco}</span>
-                            </label>
-                        `;
-                    }).join('');
+                const grupoDiv = document.createElement('div');
+                grupoDiv.className = "bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5";
+                
+                let regraTexto = '';
+                if (obrigatorio) {
+                    regraTexto = min === max ? `Obrigatório (Escolha ${min})` : `Obrigatório (Mín ${min} / Máx ${max})`;
+                } else {
+                    regraTexto = `Opcional (Até ${max})`;
+                }
 
-                    divG.innerHTML = `
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-extrabold text-slate-900 uppercase tracking-wider">${g.titulo}</span>
-                            ${subTextoRegra}
+                const badgeClass = obrigatorio ? "bg-red-100 text-red-700" : "bg-slate-200 text-slate-600";
+
+                grupoDiv.innerHTML = `
+                    <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+                        <div>
+                            <h4 class="text-xs font-extrabold text-slate-900">${grupo.titulo}</h4>
+                            <p class="text-[10px] text-slate-500 font-medium">${regraTexto}</p>
                         </div>
-                        <div class="space-y-1 divide-y divide-slate-100">${htmlOpcoes}</div>
-                    `;
-                    containerGruposModal.appendChild(divG);
-                });
-            }
+                        <span class="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${badgeClass}">${obrigatorio ? 'Obrigatório' : 'Opcional'}</span>
+                    </div>
+                    <div class="space-y-1.5 pt-1" data-grupo-id="${grupo.id}" data-min="${min}" data-max="${max}">
+                        ${grupo.opcoes.map(op => {
+                            const pVal = parseFloat(op.preco.replace(',', '.')) || 0;
+                            const labelPreco = pVal > 0 ? `+ R$ ${op.preco}` : 'Grátis';
+                            const isChecked = adicionaisMarcadosNomes.includes(op.nome) ? 'checked' : '';
+                            return `
+                                <label class="flex items-center justify-between p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 cursor-pointer transition">
+                                    <div class="flex items-center gap-2">
+                                        <input type="${inputType}" name="${inputName}" data-nome="${op.nome}" data-preco="${pVal}" ${isChecked} onchange="validarLimiteGrupoModal(this)" class="w-4 h-4 text-blue-600 focus:ring-blue-500">
+                                        <span class="text-xs font-semibold text-slate-800">${op.nome}</span>
+                                    </div>
+                                    <span class="text-[11px] font-bold ${pVal > 0 ? 'text-emerald-600' : 'text-slate-400'}">${labelPreco}</span>
+                                </label>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+                containerGruposModal.appendChild(grupoDiv);
+            });
 
-            recalcularTotalModal();
+            const btnAdd = document.getElementById('modal-btn-adicionar');
+            const textoAcaoEl = document.getElementById('modal-btn-texto-acao');
 
-            document.getElementById('modal-btn-texto-acao').innerText = itemExistenteParaEditar ? "Salvar Alterações" : "Adicionar à Sacola";
-
-            const btnAdicionar = document.getElementById('modal-btn-adicionar');
             if (estaFechado) {
-                btnAdicionar.disabled = true;
-                btnAdicionar.className = "flex-1 bg-slate-300 text-slate-500 font-bold py-3 px-4 rounded-xl text-xs flex items-center justify-center gap-2 cursor-not-allowed";
-                btnAdicionar.innerHTML = `<i class="fa-solid fa-lock"></i> Estabelecimento Fechado`;
+                btnAdd.disabled = true;
+                btnAdd.className = "flex-1 bg-slate-300 text-slate-500 font-bold py-3 px-4 rounded-xl text-xs flex items-center justify-center gap-2 cursor-not-allowed";
+                textoAcaoEl.innerText = "Estabelecimento Fechado";
+                document.getElementById('modal-btn-preco-total').innerText = "";
             } else {
-                btnAdicionar.disabled = false;
-                btnAdicionar.className = "flex-1 bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3 px-4 rounded-xl text-xs flex items-center justify-between transition shadow-md cursor-pointer";
-                const textoBtnAcao = itemExistenteParaEditar ? "Salvar Alterações" : "Adicionar à Sacola";
-                btnAdicionar.innerHTML = `<span class="flex items-center gap-1.5"><i class="fa-solid fa-bag-shopping text-base"></i> <span id="modal-btn-texto-acao">${textoBtnAcao}</span></span><span id="modal-btn-preco-total" class="font-extrabold">R$ 0,00</span>`;
-                recalcularTotalModal();
+                btnAdd.disabled = false;
+                btnAdd.className = "flex-1 bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3 px-4 rounded-xl text-xs flex items-center justify-between transition shadow-md";
+                textoAcaoEl.innerText = itemExistenteParaEditar ? "Salvar Alterações" : "Adicionar à Sacola";
             }
 
+            atualizarPrecoModalTotal();
             document.getElementById('modal-produto').classList.remove('hidden');
         }
 
-        window.compartilharProdutoAtual = () => {
-            if (!produtoAtualModal) return;
-            const url = `${window.location.origin}${window.location.pathname}?loja=${produtoAtualModal.storeId}`;
-            navigator.clipboard.writeText(url);
-            showToast("Link do produto/loja copiado!");
+        window.validarLimiteGrupoModal = (inputElement) => {
+            const container = inputElement.closest('[data-max]');
+            if (!container) return;
+            const max = parseInt(container.getAttribute('data-max')) || 1;
+            const checkedInputs = Array.from(container.querySelectorAll('input:checked'));
+
+            if (max > 1 && checkedInputs.length > max) {
+                inputElement.checked = false;
+                showToast(`Você pode escolher no máximo ${max} opções neste grupo.`);
+            }
+            atualizarPrecoModalTotal();
         };
 
         window.atualizarContadorObs = (textarea) => {
-            const count = textarea.value.length;
             const span = document.getElementById('contador-obs');
-            if (span) span.innerText = `${count}/140`;
+            if (span) span.innerText = `${textarea.value.length}/140`;
         };
 
         window.alterarQtdModal = (delta) => {
-            qtdItemModal += delta;
-            if (qtdItemModal < 1) qtdItemModal = 1;
+            qtdItemModal = Math.max(1, qtdItemModal + delta);
             document.getElementById('modal-qtd-item').innerText = qtdItemModal;
-            recalcularTotalModal();
+            atualizarPrecoModalTotal();
         };
 
-        function parsePrecoFloat(strPreco) {
-            if (!strPreco) return 0;
-            return parseFloat(String(strPreco).replace(',', '.').replace(/[^0-9.]/g, '')) || 0;
-        }
-
-        function formatarMoeda(num) {
-            return 'R$ ' + Number(num || 0).toFixed(2).replace('.', ',');
-        }
-
-        window.recalcularTotalModal = () => {
+        function atualizarPrecoModalTotal() {
             if (!produtoAtualModal) return;
-            const precoBase = parsePrecoFloat(produtoAtualModal.preco);
-            let somaAdicionais = 0;
+            const precoBase = parseFloat(produtoAtualModal.preco.replace(',', '.')) || 0;
+            let precoAdicionais = 0;
 
-            document.querySelectorAll('#modal-grupos-adicionais input[type="checkbox"]:checked').forEach(cb => {
-                somaAdicionais += parsePrecoFloat(cb.getAttribute('data-preco'));
+            document.querySelectorAll('#modal-grupos-adicionais input[type="radio"]:checked, #modal-grupos-adicionais input[type="checkbox"]:checked').forEach(inp => {
+                precoAdicionais += parseFloat(inp.getAttribute('data-preco')) || 0;
             });
 
-            const totalUnitario = precoBase + somaAdicionais;
+            const totalUnitario = precoBase + precoAdicionais;
             const totalGeral = totalUnitario * qtdItemModal;
-
-            const btnPrecoEl = document.getElementById('modal-btn-preco-total');
-            if (btnPrecoEl) {
-                btnPrecoEl.innerText = formatarMoeda(totalGeral);
+            const totalEl = document.getElementById('modal-btn-preco-total');
+            if (totalEl) {
+                totalEl.innerText = `R$ ${totalGeral.toFixed(2).replace('.', ',')}`;
             }
-        };
+        }
 
-        window.adicionarItemNaSacola = async () => {
+        window.adicionarItemNaSacola = () => {
             if (!produtoAtualModal || !lojaAtualModal) return;
 
-            const blocosGrupos = document.querySelectorAll('.grupo-adicional-bloco');
-            let adicionaisSelecionados = [];
-            let somaAdicionais = 0;
+            let erroObrigatorio = false;
+            document.querySelectorAll('#modal-grupos-adicionais [data-min]').forEach(container => {
+                const min = parseInt(container.getAttribute('data-min')) || 0;
+                const tituloGrupo = container.closest('.bg-slate-50').querySelector('h4').innerText;
+                const qtdMarcada = container.querySelectorAll('input:checked').length;
 
-            for (const bloco of blocosGrupos) {
-                const min = parseInt(bloco.getAttribute('data-min')) || 0;
-                const max = parseInt(bloco.getAttribute('data-max')) || 1;
-                const titulo = bloco.getAttribute('data-titulo') || 'Adicionais';
-                const checkboxesMarcados = bloco.querySelectorAll('input[type="checkbox"]:checked');
-                const qtdMarcados = checkboxesMarcados.length;
-
-                if (qtdMarcados < min) {
-                    showToast(`O grupo "${titulo}" exige no mínimo ${min} escolha(s).`);
-                    return;
+                if (min > 0 && qtdMarcada < min) {
+                    showToast(`Grupo obrigatório: escolha pelo menos ${min} opção em "${tituloGrupo}".`);
+                    erroObrigatorio = true;
                 }
-                if (qtdMarcados > max) {
-                    showToast(`O grupo "${titulo}" permite no máximo ${max} escolha(s).`);
-                    return;
-                }
+            });
 
-                checkboxesMarcados.forEach(cb => {
-                    const pAdc = parsePrecoFloat(cb.getAttribute('data-preco'));
-                    somaAdicionais += pAdc;
-                    adicionaisSelecionados.push({ nome: cb.value, preco: pAdc });
-                });
-            }
+            if (erroObrigatorio) return;
 
-            if (sacola.storeId && sacola.storeId !== lojaAtualModal.id && sacola.items.length > 0) {
-                const confirmarTroca = confirm(`Você já possui itens de "${sacola.storeName}" na sacola.\nDeseja esvaziar a sacola atual e iniciar um pedido em "${lojaAtualModal.nome}"?`);
-                if (!confirmarTroca) return;
+            const adicionaisSelecionados = [];
+            let precoAdicionais = 0;
+
+            document.querySelectorAll('#modal-grupos-adicionais input[type="radio"]:checked, #modal-grupos-adicionais input[type="checkbox"]:checked').forEach(inp => {
+                const nomeOp = inp.getAttribute('data-nome');
+                const pVal = parseFloat(inp.getAttribute('data-preco')) || 0;
+                adicionaisSelecionados.push({ nome: nomeOp, preco: pVal });
+                precoAdicionais += pVal;
+            });
+
+            const precoBase = parseFloat(produtoAtualModal.preco.replace(',', '.')) || 0;
+            const precoUnitarioTotal = precoBase + precoAdicionais;
+            const obs = document.getElementById('modal-observacao').value.trim();
+
+            if (sacola.storeId && sacola.storeId !== lojaAtualModal.id) {
+                const trocar = confirm(`Sua sacola já tem itens de "${sacola.storeName}". Deseja limpar e começar um pedido em "${lojaAtualModal.nome}"?`);
+                if (!trocar) return;
                 sacola = { storeId: lojaAtualModal.id, storeName: lojaAtualModal.nome, items: [] };
+                taxaFreteSacola = 0;
+                kmInfoSacola = "0 km";
+                tempoEstimadoSacola = "-- min";
+                enderecoEntregaSacola = "";
             } else {
                 sacola.storeId = lojaAtualModal.id;
                 sacola.storeName = lojaAtualModal.nome;
             }
 
-            const precoBase = parsePrecoFloat(produtoAtualModal.preco);
-            const precoUnitarioTotal = precoBase + somaAdicionais;
-            const observacao = document.getElementById('modal-observacao').value.trim();
-
-            const itemObj = {
-                id: produtoAtualModal.id,
+            const novoItemObj = {
+                productId: produtoAtualModal.id,
                 nome: produtoAtualModal.nome,
                 foto: produtoAtualModal.foto,
                 precoBase: precoBase,
                 precoUnitario: precoUnitarioTotal,
                 qtd: qtdItemModal,
                 adicionais: adicionaisSelecionados,
-                observacao: observacao
+                observacao: obs
             };
 
-            if (indexItemEditando !== null && sacola.items[indexItemEditando]) {
-                sacola.items[indexItemEditando] = itemObj;
+            if (indexItemEditando !== null) {
+                sacola.items[indexItemEditando] = novoItemObj;
+                indexItemEditando = null;
                 showToast("Item atualizado na sacola!");
             } else {
-                sacola.items.push(itemObj);
-                showToast("Item adicionado à sacola!");
+                sacola.items.push(novoItemObj);
+                showToast("Adicionado à sacola!");
             }
 
             localStorage.setItem('acha_delivery_sacola', JSON.stringify(sacola));
-            fecharModalProduto();
             atualizarBotaoFlutuanteSacola();
-
-            try { await updateDoc(doc(db, "products", produtoAtualModal.id), { whats: increment(1) }); } catch (e) {}
+            fecharModalProduto();
         };
 
-        window.editarItemSacola = async (index) => {
+        window.editarItemSacola = (index) => {
             const item = sacola.items[index];
             if (!item) return;
 
-            const prod = produtosData.find(p => p.id === item.id);
-            const loja = lojasData.find(l => l.id === sacola.storeId);
+            const prodOriginal = produtosData.find(p => p.id === item.productId);
+            const lojaOriginal = lojasData.find(l => l.id === sacola.storeId);
 
-            if (!prod || !loja) {
-                showToast("Produto ou loja não encontrados no catálogo.");
+            if (!prodOriginal || !lojaOriginal) {
+                showToast("Produto original não encontrado no catálogo atual.");
                 return;
             }
 
             fecharGavetaSacola();
-            await abrirDetalhesProduto(prod, loja, item, index);
+            abrirDetalhesProduto(prodOriginal, lojaOriginal, item, index);
         };
 
-        window.removerItemSacola = (index) => {
-            sacola.items.splice(index, 1);
+        window.fecharModalProduto = () => {
+            indexItemEditando = null;
+            document.getElementById('modal-produto').classList.add('hidden');
+        };
+
+        window.compartilharProdutoAtual = () => {
+            if (!produtoAtualModal) return;
+            const url = `${window.location.origin}${window.location.pathname}?loja=${produtoAtualModal.storeId}`;
+            navigator.clipboard.writeText(url);
+            showToast("Link copiado para compartilhar!");
+        };
+
+        function atualizarBotaoFlutuanteSacola() {
+            const btnFlutuante = document.getElementById('btn-flutuante-sacola');
+            if (!btnFlutuante) return;
+
+            const qtdTotal = sacola.items.reduce((acc, item) => acc + item.qtd, 0);
+            if (qtdTotal === 0) {
+                btnFlutuante.classList.add('hidden');
+                return;
+            }
+
+            const subtotal = sacola.items.reduce((acc, item) => acc + (item.precoUnitario * item.qtd), 0);
+
+            document.getElementById('sacola-qtd-badge').innerText = qtdTotal;
+            document.getElementById('sacola-loja-nome-btn').innerText = sacola.storeName;
+            document.getElementById('sacola-total-btn').innerText = `R$ ${subtotal.toFixed(2).replace('.', ',')}`;
+
+            btnFlutuante.classList.remove('hidden');
+        }
+
+        window.abrirGavetaSacola = () => {
+            renderizarItensSacola();
+            document.getElementById('sacola-drawer-loja').innerText = sacola.storeName;
+            
+            const lojaAtual = lojasData.find(l => l.id === sacola.storeId);
+            const tipoAtend = lojaAtual ? (lojaAtual.tipoAtendimento || 'delivery_retirada') : 'delivery_retirada';
+            const blocoCep = document.getElementById('sacola-bloco-cep');
+            const avisoRetirada = document.getElementById('sacola-aviso-retirada');
+
+            if (tipoAtend === 'somente_retirada') {
+                blocoCep.classList.add('hidden');
+                avisoRetirada.classList.remove('hidden');
+                taxaFreteSacola = 0;
+                kmInfoSacola = "Retirada";
+                tempoEstimadoSacola = "25 - 40 min";
+            } else {
+                blocoCep.classList.remove('hidden');
+                avisoRetirada.classList.add('hidden');
+            }
+
+            atualizarResumoSacola();
+            document.getElementById('gaveta-sacola').classList.remove('translate-x-full');
+            document.getElementById('overlay-sacola').classList.remove('hidden');
+        };
+
+        window.fecharGavetaSacola = () => {
+            document.getElementById('gaveta-sacola').classList.add('translate-x-full');
+            document.getElementById('overlay-sacola').classList.add('hidden');
+        };
+
+        function renderizarItensSacola() {
+            const container = document.getElementById('lista-itens-sacola');
+            if (!container) return;
+
             if (sacola.items.length === 0) {
-                sacola = { storeId: "", storeName: "", items: [] };
+                container.innerHTML = `<div class="text-center py-6 text-xs text-slate-400">Sua sacola está vazia.</div>`;
+                return;
+            }
+
+            container.innerHTML = sacola.items.map((item, idx) => {
+                const subItem = item.precoUnitario * item.qtd;
+                let adicionaisStr = '';
+                if (item.adicionais && item.adicionais.length > 0) {
+                    adicionaisStr = `<div class="text-[10px] text-slate-500 mt-0.5 leading-tight">${item.adicionais.map(a => `+ ${a.nome}`).join(', ')}</div>`;
+                }
+                const obsStr = item.observacao ? `<div class="text-[10px] text-blue-600 mt-0.5 italic">Obs: ${item.observacao}</div>` : '';
+
+                return `
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 flex items-start justify-between gap-2.5">
+                        <div class="flex items-start gap-2.5 min-w-0 flex-grow">
+                            <img src="${item.foto}" class="w-12 h-12 rounded-xl object-cover shrink-0 bg-white border border-slate-100">
+                            <div class="min-w-0 flex-grow">
+                                <div class="flex items-center justify-between gap-1">
+                                    <h4 class="font-bold text-slate-800 text-xs truncate">${item.qtd}x ${item.nome}</h4>
+                                    <button type="button" onclick="editarItemSacola(${idx})" class="text-[10px] font-bold text-blue-600 hover:underline shrink-0 flex items-center gap-0.5">
+                                        <i class="fa-solid fa-pen text-[9px]"></i> Editar
+                                    </button>
+                                </div>
+                                ${adicionaisStr}
+                                ${obsStr}
+                                <span class="text-xs font-extrabold text-emerald-600 block mt-1">R$ ${subItem.toFixed(2).replace('.', ',')}</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button type="button" onclick="alterarQtdItemSacola(${idx}, -1)" class="w-6 h-6 rounded-lg bg-white border border-slate-300 font-bold text-slate-700 text-xs">-</button>
+                            <span class="w-5 text-center font-bold text-xs">${item.qtd}</span>
+                            <button type="button" onclick="alterarQtdItemSacola(${idx}, 1)" class="w-6 h-6 rounded-lg bg-white border border-slate-300 font-bold text-slate-700 text-xs">+</button>
+                            <button type="button" onclick="removerItemSacola(${idx})" class="text-slate-400 hover:text-red-500 p-1 ml-0.5"><i class="fa-solid fa-trash-can text-xs"></i></button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        window.alterarQtdItemSacola = (idx, delta) => {
+            if (!sacola.items[idx]) return;
+            sacola.items[idx].qtd += delta;
+            if (sacola.items[idx].qtd <= 0) {
+                sacola.items.splice(idx, 1);
             }
             localStorage.setItem('acha_delivery_sacola', JSON.stringify(sacola));
+            renderizarItensSacola();
             atualizarBotaoFlutuanteSacola();
-            renderizarSacolaDrawer();
+            atualizarResumoSacola();
+            if (sacola.items.length === 0) fecharGavetaSacola();
+        };
+
+        window.removerItemSacola = (idx) => {
+            sacola.items.splice(idx, 1);
+            localStorage.setItem('acha_delivery_sacola', JSON.stringify(sacola));
+            renderizarItensSacola();
+            atualizarBotaoFlutuanteSacola();
+            atualizarResumoSacola();
+            if (sacola.items.length === 0) fecharGavetaSacola();
         };
 
         window.limparSacola = () => {
@@ -3755,496 +3926,392 @@
             enderecoEntregaSacola = "";
             localStorage.setItem('acha_delivery_sacola', JSON.stringify(sacola));
             atualizarBotaoFlutuanteSacola();
-            renderizarSacolaDrawer();
-            showToast("Sacola esvaziada!");
+            fecharGavetaSacola();
+            showToast("Sacola esvaziada.");
         };
 
-        function atualizarBotaoFlutuanteSacola() {
-            const btnFlutuante = document.getElementById('btn-flutuante-sacola');
-            const badge = document.getElementById('sacola-qtd-badge');
-            const nomeBtn = document.getElementById('sacola-loja-nome-btn');
-            const totalBtn = document.getElementById('sacola-total-btn');
+        function atualizarResumoSacola() {
+            const subtotal = sacola.items.reduce((acc, item) => acc + (item.precoUnitario * item.qtd), 0);
+            const totalGeral = subtotal + taxaFreteSacola;
 
-            const qtdTotal = sacola.items.reduce((acc, i) => acc + i.qtd, 0);
-            const subtotal = sacola.items.reduce((acc, i) => acc + (i.precoUnitario * i.qtd), 0);
-
-            if (qtdTotal > 0) {
-                badge.innerText = qtdTotal;
-                nomeBtn.innerText = sacola.storeName;
-                totalBtn.innerText = formatarMoeda(subtotal);
-                btnFlutuante.classList.remove('hidden');
-            } else {
-                btnFlutuante.classList.add('hidden');
-            }
-        }
-
-        window.abrirGavetaSacola = () => {
-            renderizarSacolaDrawer();
-            document.getElementById('overlay-sacola').classList.remove('hidden');
-            document.getElementById('gaveta-sacola').classList.remove('translate-x-full');
-            document.body.classList.add('overflow-hidden');
-        };
-
-        window.fecharGavetaSacola = () => {
-            document.getElementById('gaveta-sacola').classList.add('translate-x-full');
-            document.getElementById('overlay-sacola').classList.add('hidden');
-            document.body.classList.remove('overflow-hidden');
-        };
-
-        function renderizarSacolaDrawer() {
-            const container = document.getElementById('lista-itens-sacola');
-            document.getElementById('sacola-drawer-loja').innerText = sacola.storeName || "Estabelecimento";
-
-            const lojaRef = lojasData.find(l => l.id === sacola.storeId);
-            const blocoCep = document.getElementById('sacola-bloco-cep');
-            const avisoRetirada = document.getElementById('sacola-aviso-retirada');
-
-            if (lojaRef && lojaRef.tipoAtendimento === 'somente_retirada') {
-                blocoCep.classList.add('hidden');
-                avisoRetirada.classList.remove('hidden');
-                taxaFreteSacola = 0;
-                kmInfoSacola = "Retirada";
-                tempoEstimadoSacola = "25 - 35 min";
-            } else {
-                blocoCep.classList.remove('hidden');
-                avisoRetirada.classList.add('hidden');
-            }
-
-            if (!sacola.items || sacola.items.length === 0) {
-                container.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">Sua sacola está vazia.</div>`;
-                document.getElementById('sacola-txt-subtotal').innerText = "R$ 0,00";
-                document.getElementById('sacola-txt-frete').innerText = "R$ 0,00";
-                document.getElementById('sacola-txt-tempo').innerText = "-- min";
-                document.getElementById('sacola-txt-total').innerText = "R$ 0,00";
-                return;
-            }
-
-            let subtotal = 0;
-
-            container.innerHTML = sacola.items.map((item, idx) => {
-                const subItem = item.precoUnitario * item.qtd;
-                subtotal += subItem;
-
-                let adicionaisTexto = '';
-                if (item.adicionais && item.adicionais.length > 0) {
-                    adicionaisTexto = item.adicionais.map(a => `+ ${a.nome} (${formatarMoeda(a.preco)})`).join(', ');
-                }
-
-                return `
-                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 flex gap-3 items-start relative">
-                        <img src="${item.foto}" alt="${item.nome}" class="w-16 h-16 rounded-xl object-cover bg-white shrink-0">
-                        <div class="flex-grow min-w-0">
-                            <div class="flex justify-between items-start gap-2">
-                                <h4 class="font-bold text-slate-900 text-xs leading-snug">${item.qtd}x ${item.nome}</h4>
-                                <span class="font-extrabold text-xs text-slate-800 shrink-0">${formatarMoeda(subItem)}</span>
-                            </div>
-                            ${adicionaisTexto ? `<p class="text-[10px] text-emerald-600 font-semibold mt-0.5 leading-snug">${adicionaisTexto}</p>` : ''}
-                            ${item.observacao ? `<p class="text-[10px] text-slate-500 italic mt-0.5"><i class="fa-solid fa-comment-dots"></i> "${item.observacao}"</p>` : ''}
-                            <div class="flex items-center gap-3 mt-1.5">
-                                <button onclick="editarItemSacola(${idx})" class="text-[10px] font-bold text-blue-600 hover:text-blue-700 flex items-center gap-1">
-                                    <i class="fa-solid fa-pen"></i> Editar
-                                </button>
-                                <button onclick="removerItemSacola(${idx})" class="text-[10px] font-bold text-red-500 hover:text-red-600 flex items-center gap-1">
-                                    <i class="fa-solid fa-trash"></i> Remover
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            const freteAplicado = (lojaRef && lojaRef.tipoAtendimento === 'somente_retirada') ? 0 : taxaFreteSacola;
-            const totalGeral = subtotal + freteAplicado;
-
-            document.getElementById('sacola-txt-subtotal').innerText = formatarMoeda(subtotal);
+            document.getElementById('sacola-txt-subtotal').innerText = `R$ ${subtotal.toFixed(2).replace('.', ',')}`;
             document.getElementById('sacola-km-info').innerText = kmInfoSacola;
-            document.getElementById('sacola-txt-frete').innerText = formatarMoeda(freteAplicado);
+            document.getElementById('sacola-txt-frete').innerText = `R$ ${taxaFreteSacola.toFixed(2).replace('.', ',')}`;
             document.getElementById('sacola-txt-tempo').innerText = tempoEstimadoSacola;
-            document.getElementById('sacola-txt-total').innerText = formatarMoeda(totalGeral);
+            document.getElementById('sacola-txt-total').innerText = `R$ ${totalGeral.toFixed(2).replace('.', ',')}`;
         }
 
-        function aplicarFretePorDistanciaKm(kmDist, lojaRef, descricaoOrigem) {
-            const kmArredondado = Math.max(1, Math.round(kmDist));
-            const taxaPorKm = parsePrecoFloat(lojaRef.taxaKm || "2.50");
-            const freteCalculado = kmArredondado * taxaPorKm;
+        function montarEnderecoFormatado() {
+            const cep = document.getElementById('sacola-input-cep').value.trim();
+            const rua = document.getElementById('sacola-input-rua').value.trim();
+            const numero = document.getElementById('sacola-input-numero').value.trim();
+            const bairro = document.getElementById('sacola-input-bairro').value.trim();
+            const complemento = document.getElementById('sacola-input-complemento').value.trim();
 
-            let tempoStr = "35 - 50 min";
-            if (kmArredondado <= 3) tempoStr = "25 - 40 min";
-            else if (kmArredondado <= 6) tempoStr = "35 - 50 min";
-            else tempoStr = "45 - 65 min";
+            const partes = [];
+            if (rua) partes.push(numero ? `${rua}, ${numero}` : rua);
+            else if (numero) partes.push(`Nº ${numero}`);
+            if (bairro) partes.push(bairro);
+            if (complemento) partes.push(complemento);
+            if (cep) partes.push(`CEP: ${cep}`);
 
-            taxaFreteSacola = freteCalculado;
-            kmInfoSacola = `${kmArredondado} km`;
-            tempoEstimadoSacola = tempoStr;
+            return partes.join(' - ');
+        }
 
-            const statusEl = document.getElementById('sacola-status-cep');
+        function aplicarEstimativaDistanciaKm(kmCalculado, statusEl) {
+            const lojaAtual = lojasData.find(l => l.id === sacola.storeId);
+            const taxaPorKm = lojaAtual && lojaAtual.taxaKm ? (parseFloat(String(lojaAtual.taxaKm).replace(',', '.')) || 2.50) : 2.50;
+            const kmArredondado = Math.max(1, Math.ceil(kmCalculado));
+            taxaFreteSacola = kmArredondado * taxaPorKm;
+            kmInfoSacola = `${kmCalculado.toFixed(1).replace('.', ',')} km`;
+
+            const tempoMin = 25 + Math.round(kmCalculado * 3);
+            const tempoMax = tempoMin + 15;
+            tempoEstimadoSacola = `${tempoMin} - ${tempoMax} min`;
+
+            enderecoEntregaSacola = montarEnderecoFormatado();
             if (statusEl) {
-                statusEl.innerHTML = `<span class="text-emerald-600 font-semibold not-italic">${descricaoOrigem} • ~${kmArredondado} km (${formatarMoeda(taxaPorKm)}/km)</span>`;
+                statusEl.innerHTML = `<span class="text-emerald-600 font-bold"><i class="fa-solid fa-check-circle"></i> Distância estimada: ${kmInfoSacola} • Taxa: R$ ${taxaFreteSacola.toFixed(2).replace('.', ',')}</span>`;
             }
-            renderizarSacolaDrawer();
+            atualizarResumoSacola();
         }
 
         window.calcularFretePorEnderecoManual = () => {
-            const lojaRef = lojasData.find(l => l.id === sacola.storeId);
-            const rua = document.getElementById('sacola-input-rua')?.value.trim() || '';
-            const bairro = document.getElementById('sacola-input-bairro')?.value.trim() || '';
+            const lojaAtual = lojasData.find(l => l.id === sacola.storeId);
             const statusEl = document.getElementById('sacola-status-cep');
+            const rua = document.getElementById('sacola-input-rua').value.trim();
+            const bairro = document.getElementById('sacola-input-bairro').value.trim();
 
-            if (!lojaRef || lojaRef.tipoAtendimento === 'somente_retirada') return;
-            if (!rua && !bairro) return;
+            enderecoEntregaSacola = montarEnderecoFormatado();
 
-            const bairroOrigem = (lojaRef.bairro || "Centro").trim().toLowerCase();
-            const bairroDestino = bairro.toLowerCase();
-
-            let kmEstimado = 4;
-            if (bairroDestino) {
-                if (bairroDestino === bairroOrigem) {
-                    kmEstimado = 2;
-                } else {
-                    const hash = Math.abs([...bairroDestino].reduce((acc, ch) => acc + ch.charCodeAt(0), 0));
-                    kmEstimado = 3 + (hash % 7);
-                }
-            } else {
-                kmEstimado = 3;
-            }
-
-            aplicarFretePorDistanciaKm(
-                kmEstimado,
-                lojaRef,
-                bairro ? `Bairro ${bairro}` : "Endereço informado"
-            );
-            if (statusEl && !bairro) {
-                statusEl.innerHTML = `<span class="text-blue-600 font-semibold not-italic">Estimativa inicial por rua • ~${kmEstimado} km (informe o bairro para refinar)</span>`;
-            }
-        };
-
-        window.calcularFreteSacolaPorCep = async () => {
-            const lojaRef = lojasData.find(l => l.id === sacola.storeId);
-            if (!lojaRef) return;
-
-            const cepInput = document.getElementById('sacola-input-cep').value.replace(/\D/g, "");
-            const statusEl = document.getElementById('sacola-status-cep');
-
-            if (cepInput.length !== 8) {
-                statusEl.innerHTML = `<span class="text-red-500 font-semibold not-italic">Digite um CEP válido com 8 dígitos (ou preencha rua, número e bairro).</span>`;
+            if (!bairro && !rua) {
+                taxaFreteSacola = 0;
+                kmInfoSacola = "0 km";
+                tempoEstimadoSacola = "-- min";
+                if (statusEl) statusEl.innerHTML = `<span class="text-slate-500 italic">Preencha rua, número e bairro (o CEP é opcional).</span>`;
+                atualizarResumoSacola();
                 return;
             }
 
-            statusEl.innerHTML = `<span class="text-blue-600 font-semibold not-italic"><i class="fa-solid fa-spinner fa-spin"></i> Consultando CEP...</span>`;
+            if (bairro && !validarBairroBlumenau(bairro)) {
+                taxaFreteSacola = 0;
+                kmInfoSacola = "0 km";
+                tempoEstimadoSacola = "-- min";
+                if (statusEl) statusEl.innerHTML = `<span class="text-amber-600 font-semibold">Digite um bairro válido de Blumenau para estimar a taxa.</span>`;
+                atualizarResumoSacola();
+                return;
+            }
+
+            const bairroLoja = (lojaAtual && lojaAtual.bairro ? lojaAtual.bairro : 'Centro').toLowerCase();
+            const bairroCliente = bairro.toLowerCase();
+
+            let kmEstimado = 3.5;
+            if (!bairroCliente || bairroCliente === bairroLoja) {
+                kmEstimado = rua.length > 0 ? 2.2 : 2.5;
+            } else if (bairroLoja === 'centro' || bairroCliente === 'centro') {
+                kmEstimado = 4.5;
+            } else {
+                kmEstimado = 6.5;
+            }
+
+            aplicarEstimativaDistanciaKm(kmEstimado, statusEl);
+        };
+
+        window.calcularFreteSacolaPorCep = async () => {
+            const cepInput = document.getElementById('sacola-input-cep').value.replace(/\D/g, '');
+            const statusEl = document.getElementById('sacola-status-cep');
+
+            if (cepInput.length !== 8) {
+                statusEl.innerHTML = `<span class="text-red-500 font-semibold">Digite um CEP válido com 8 dígitos (ou preencha rua e bairro).</span>`;
+                return;
+            }
+
+            statusEl.innerHTML = `<span class="text-blue-600 font-semibold"><i class="fa-solid fa-spinner fa-spin"></i> Buscando CEP...</span>`;
 
             try {
                 const res = await fetch(`https://viacep.com.br/ws/${cepInput}/json/`);
                 const data = await res.json();
 
                 if (data.erro) {
-                    statusEl.innerHTML = `<span class="text-red-500 font-semibold not-italic">CEP não encontrado. Preencha rua, número e bairro manualmente.</span>`;
+                    statusEl.innerHTML = `<span class="text-red-500 font-semibold">CEP não encontrado.</span>`;
+                    return;
+                }
+
+                if (data.localidade && data.localidade.toLowerCase() !== 'blumenau') {
+                    statusEl.innerHTML = `<span class="text-amber-600 font-semibold">CEP de ${data.localidade} (${data.uf}). Fora do padrão de Blumenau.</span>`;
                     return;
                 }
 
                 const ruaEl = document.getElementById('sacola-input-rua');
                 const bairroEl = document.getElementById('sacola-input-bairro');
-                if (ruaEl && data.logradouro && !ruaEl.value.trim()) {
-                    ruaEl.value = data.logradouro;
-                }
-                if (bairroEl && data.bairro && !bairroEl.value.trim()) {
-                    bairroEl.value = data.bairro;
-                }
+                if (data.logradouro && !ruaEl.value.trim()) ruaEl.value = data.logradouro;
+                if (data.bairro) bairroEl.value = data.bairro;
 
-                const bairroDestino = (data.bairro || bairroEl?.value || '').trim();
-                const bairroOrigem = (lojaRef.bairro || "Centro").trim().toLowerCase();
+                const prefixoCliente = parseInt(cepInput.substring(2, 5)) || 900;
+                const lojaAtual = lojasData.find(l => l.id === sacola.storeId);
+                const cepOrigemLimpo = (lojaAtual && lojaAtual.cep) ? lojaAtual.cep.replace(/\D/g, '') : '';
+                const prefixoLoja = cepOrigemLimpo.length >= 5 ? (parseInt(cepOrigemLimpo.substring(2, 5)) || 900) : 900;
 
-                let kmEstimado = 4;
-                if (bairroDestino && bairroDestino.toLowerCase() === bairroOrigem) {
-                    kmEstimado = 2;
-                } else {
-                    const cepLojaNum = parseInt((lojaRef.cep || "89010000").replace(/\D/g, "")) || 89010000;
-                    const cepCliNum = parseInt(cepInput);
-                    const diffCep = Math.abs(cepCliNum - cepLojaNum);
-                    kmEstimado = Math.min(18, Math.max(2, Math.round((diffCep / 1000) * 1.8)));
-                }
+                const diff = Math.abs(prefixoCliente - prefixoLoja);
+                let kmEstimado = diff === 0 ? 2.5 : Math.min(18, Math.max(2.0, (diff * 0.28)));
 
-                enderecoEntregaSacola = `${data.logradouro || 'Endereço'}, ${data.bairro || ''} - ${data.localidade || 'Blumenau'}`;
-
-                aplicarFretePorDistanciaKm(
-                    kmEstimado,
-                    lojaRef,
-                    bairroDestino ? `${bairroDestino} (CEP ${data.cep})` : `${data.localidade || 'Blumenau'} (CEP ${data.cep})`
-                );
-
-            } catch (e) {
-                statusEl.innerHTML = `<span class="text-red-500 font-semibold not-italic">Erro ao buscar CEP. Preencha rua, número e bairro manualmente.</span>`;
+                aplicarEstimativaDistanciaKm(kmEstimado, statusEl);
+            } catch (err) {
+                statusEl.innerHTML = `<span class="text-red-500 font-semibold">Erro ao consultar CEP.</span>`;
             }
         };
 
-        window.enviarSacolaWhats = () => {
-            if (!sacola.items || sacola.items.length === 0) {
-                showToast("Sua sacola está vazia.");
-                return;
-            }
+        window.enviarSacolaWhats = async () => {
+            if (sacola.items.length === 0) return;
 
-            const lojaRef = lojasData.find(l => l.id === sacola.storeId);
-            if (!lojaRef || !lojaRef.whatsapp) {
-                showToast("WhatsApp do estabelecimento não encontrado.");
-                return;
-            }
+            const loja = lojasData.find(l => l.id === sacola.storeId) || { whatsapp: "5547999999999", nome: sacola.storeName, tipoAtendimento: "delivery_retirada" };
+            const tipoAtend = loja.tipoAtendimento || 'delivery_retirada';
 
-            const ehSomenteRetirada = lojaRef.tipoAtendimento === 'somente_retirada';
-            let enderecoFormatado = "";
-
-            if (!ehSomenteRetirada) {
-                const rua = document.getElementById('sacola-input-rua')?.value.trim() || '';
-                const numero = document.getElementById('sacola-input-numero')?.value.trim() || '';
-                const bairro = document.getElementById('sacola-input-bairro')?.value.trim() || '';
-                const complemento = document.getElementById('sacola-input-complemento')?.value.trim() || '';
-                const cep = document.getElementById('sacola-input-cep')?.value.trim() || '';
+            let enderecoFinal = '';
+            if (tipoAtend !== 'somente_retirada') {
+                const rua = document.getElementById('sacola-input-rua').value.trim();
+                const numero = document.getElementById('sacola-input-numero').value.trim();
+                const bairro = document.getElementById('sacola-input-bairro').value.trim();
+                const complemento = document.getElementById('sacola-input-complemento').value.trim();
 
                 if (!rua || !numero || !bairro) {
-                    showToast("Preencha Rua, Número e Bairro para entrega (CEP é opcional).");
+                    showToast("Preencha rua, número e bairro para entrega.");
+                    return;
+                }
+                if (!validarBairroBlumenau(bairro)) {
+                    showToast(`O bairro "${bairro}" não consta na lista oficial de Blumenau.`);
                     return;
                 }
 
-                if (kmInfoSacola === "0 km") {
-                    window.calcularFretePorEnderecoManual();
+                if (taxaFreteSacola <= 0) {
+                    calcularFretePorEnderecoManual();
                 }
 
-                enderecoFormatado = `${rua}, nº ${numero} - ${bairro}`;
-                if (complemento) enderecoFormatado += ` (${complemento})`;
-                if (cep) enderecoFormatado += ` • CEP: ${cep}`;
+                enderecoFinal = montarEnderecoFormatado();
+                enderecoEntregaSacola = enderecoFinal;
             }
 
-            const obsGeral = document.getElementById('sacola-observacao').value.trim();
-            let subtotal = 0;
-            let itensTexto = "";
-
             sacola.items.forEach(item => {
-                const subItem = item.precoUnitario * item.qtd;
-                subtotal += subItem;
-                itensTexto += `• *${item.qtd}x ${item.nome}* (${formatarMoeda(subItem)})\n`;
-                if (item.adicionais && item.adicionais.length > 0) {
-                    const adStr = item.adicionais.map(a => `+ ${a.nome}`).join(', ');
-                    itensTexto += `   _Adicionais: ${adStr}_\n`;
-                }
-                if (item.observacao) {
-                    itensTexto += `   _Obs: ${item.observacao}_\n`;
-                }
+                updateDoc(doc(db, "products", item.productId), { whats: increment(item.qtd) }).catch(() => {});
             });
 
-            const freteAplicado = ehSomenteRetirada ? 0 : taxaFreteSacola;
-            const totalGeral = subtotal + freteAplicado;
+            const subtotal = sacola.items.reduce((acc, item) => acc + (item.precoUnitario * item.qtd), 0);
+            const totalGeral = subtotal + taxaFreteSacola;
+            const obsGeral = document.getElementById('sacola-observacao').value.trim();
 
-            let msg = `Olá *${lojaRef.nome}*! Vim pelo *Acha Blumenau Delivery* e gostaria de fazer o seguinte pedido:\n\n`;
-            msg += `📋 *ITENS DO PEDIDO:*\n${itensTexto}\n`;
+            let msg = `Olá *${loja.nome}*! Gostaria de fazer um pedido pelo *Acha Blumenau Delivery*:\n\n`;
 
-            if (ehSomenteRetirada) {
-                msg += `🏪 *Tipo de Atendimento:* Retirada no Balcão\n`;
-                msg += `⏱️ *Tempo Estimado:* ${tempoEstimadoSacola}\n`;
+            sacola.items.forEach((item, index) => {
+                const subItem = item.precoUnitario * item.qtd;
+                msg += `*${index + 1}. ${item.qtd}x ${item.nome}* - R$ ${subItem.toFixed(2).replace('.', ',')}\n`;
+                if (item.adicionais && item.adicionais.length > 0) {
+                    msg += `   _Adicionais: ${item.adicionais.map(a => `${a.nome} (+R$ ${a.preco.toFixed(2).replace('.', ',')})`).join(', ')}_\n`;
+                }
+                if (item.observacao) {
+                    msg += `   _Obs: ${item.observacao}_\n`;
+                }
+                msg += `\n`;
+            });
+
+            msg += `Subtotal dos Itens: *R$ ${subtotal.toFixed(2).replace('.', ',')}*\n`;
+
+            if (tipoAtend === 'somente_retirada') {
+                msg += `Modalidade: *Retirada no Balcão*\n`;
             } else {
-                msg += `📍 *Endereço de Entrega:* ${enderecoFormatado}\n`;
-                msg += `🛵 *Distância / Entrega:* ${kmInfoSacola} (${formatarMoeda(freteAplicado)})\n`;
-                msg += `⏱️ *Tempo Estimado:* ${tempoEstimadoSacola}\n`;
+                msg += `Entrega em: *${enderecoFinal}*\n`;
+                msg += `Taxa de Entrega (${kmInfoSacola}): *R$ ${taxaFreteSacola.toFixed(2).replace('.', ',')}*\n`;
+                msg += `Tempo Estimado: *${tempoEstimadoSacola}*\n`;
             }
 
             if (obsGeral) {
-                msg += `💬 *Observação Geral:* ${obsGeral}\n`;
+                msg += `Observação Geral: *${obsGeral}*\n`;
             }
 
-            msg += `\n💰 *Subtotal:* ${formatarMoeda(subtotal)}\n`;
-            if (!ehSomenteRetirada) {
-                msg += `🛵 *Taxa de Entrega:* ${formatarMoeda(freteAplicado)}\n`;
-            }
-            msg += `💵 *TOTAL GERAL:* *${formatarMoeda(totalGeral)}*`;
+            msg += `\n*TOTAL GERAL: R$ ${totalGeral.toFixed(2).replace('.', ',')}*`;
 
-            const urlWhats = `https://wa.me/${lojaRef.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(msg)}`;
-            window.open(urlWhats, '_blank');
-        };
-
-        window.fecharModalProduto = () => { 
-            document.getElementById('modal-produto').classList.add('hidden'); 
-            produtoAtualModal = null;
-            lojaAtualModal = null;
-            indexItemEditando = null;
+            const tel = loja.whatsapp.replace(/\D/g, '');
+            const url = `https://wa.me/${tel.startsWith('55') ? tel : '55' + tel}?text=${encodeURIComponent(msg)}`;
+            window.open(url, '_blank');
         };
 
         function carregarPerfilLojaBio() {
-            const loja = lojasData.find(l => l.id === lojaAtualId);
+            const loja = lojasData.find(l => l.id === lojaAtualId) || lojasData[0];
             if (!loja) return;
+
+            lojaAtualId = loja.id;
+            const estaFechado = loja.statusLoja === 'fechado';
+            const atendimentoInfo = obterDadosAtendimento(loja);
+            const seloInfo = verificarSeloDestaque(loja.id);
+            const stats = obterEstatisticasAvaliacoes(loja.id);
+            const catEstab = obterCategoriaEstabelecimento(loja);
+            const tagsLoja = normalizarTagsLoja(loja.tags);
 
             document.getElementById('bio-logo').src = loja.logo;
             document.getElementById('bio-nome').innerText = loja.nome;
             document.getElementById('bio-descricao').innerText = loja.descricao;
-            document.getElementById('bio-endereco').innerText = loja.endereco;
+            document.getElementById('bio-endereco').innerText = loja.endereco || loja.bairro;
             document.getElementById('bio-horario').innerText = loja.horario;
-            document.getElementById('bio-instagram-link').innerText = loja.instagram;
-            
-            const instaClean = (loja.instagram || '').replace('@', '').trim();
-            document.getElementById('bio-instagram-link').href = instaClean ? `https://instagram.com/${instaClean}` : '#';
-            
-            document.getElementById('bio-btn-whats').href = `https://wa.me/${(loja.whatsapp || '5547999999999').replace(/\D/g, '')}?text=Olá!%20Vim%20pelo%20Acha%20Blumenau%20Delivery.`;
 
-            const queryMaps = encodeURIComponent(`${loja.nome} ${loja.endereco || ''} ${loja.bairro || ''} Blumenau SC`);
-            document.getElementById('bio-btn-maps').href = `https://www.google.com/maps/search/?api=1&query=${queryMaps}`;
-
-            // Renderiza Categoria do Estabelecimento + Tags
-            const metaContainer = document.getElementById('bio-meta-categoria-tags');
-            if (metaContainer) {
-                const catEstab = obterCategoriaEstabelecimento(loja);
-                const tagsLoja = normalizarTagsLoja(loja.tags);
-                const catBadge = `<span class="inline-flex items-center gap-1 bg-indigo-50 text-indigo-700 text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg border border-indigo-200"><i class="fa-solid fa-store text-[10px]"></i> ${catEstab}</span>`;
-                const tagsBadges = tagsLoja.map(t => `<span class="inline-flex items-center gap-1 bg-slate-100 text-slate-700 text-[11px] font-semibold px-2.5 py-0.5 rounded-lg border border-slate-200"><i class="fa-solid fa-tag text-[9px] text-slate-400"></i> ${t}</span>`).join('');
-                metaContainer.innerHTML = catBadge + tagsBadges;
+            const btnMaps = document.getElementById('bio-btn-maps');
+            if (btnMaps) {
+                const queryMapa = encodeURIComponent(`${loja.nome}, ${loja.endereco || loja.bairro}, Blumenau - SC`);
+                btnMaps.href = `https://www.google.com/maps/search/?api=1&query=${queryMapa}`;
             }
 
-            const seloInfo = verificarSeloDestaque(loja.id);
+            const metaContainer = document.getElementById('bio-meta-categoria-tags');
+            if (metaContainer) {
+                const catPill = `<span class="inline-flex items-center gap-1 bg-indigo-50 text-indigo-700 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full border border-indigo-200"><i class="fa-solid fa-store text-[9px]"></i> ${catEstab}</span>`;
+                const tagsPills = tagsLoja.map(t => `<span class="inline-flex items-center gap-1 bg-slate-100 text-slate-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-slate-200"><i class="fa-solid fa-tag text-[9px] text-slate-400"></i> ${t}</span>`).join('');
+                metaContainer.innerHTML = catPill + tagsPills;
+            }
+
             const containerSelo = document.getElementById('bio-container-selo-destaque');
             if (containerSelo) {
-                containerSelo.innerHTML = seloInfo.temSelo ? `<div class="mt-1">${seloInfo.html}</div>` : '';
+                containerSelo.innerHTML = seloInfo.temSelo ? seloInfo.html : '';
+            }
+
+            const resumoTopoBtn = document.getElementById('bio-resumo-avaliacoes');
+            if (resumoTopoBtn) {
+                resumoTopoBtn.innerHTML = stats.qtd > 0
+                    ? `<i class="fa-solid fa-star text-amber-500"></i> ${stats.mediaFormatada} (${stats.qtd})`
+                    : `<i class="fa-regular fa-star text-amber-500"></i> Novo`;
+            }
+
+            const estrelasDestaqueEl = document.getElementById('bio-estrelas-destaque');
+            if (estrelasDestaqueEl) {
+                if (stats.qtd > 0) {
+                    const qtdCheias = Math.round(stats.media);
+                    const estrelasVisual = '★'.repeat(qtdCheias) + '<span class="text-slate-300">' + '★'.repeat(5 - qtdCheias) + '</span>';
+                    estrelasDestaqueEl.innerHTML = `<span class="text-amber-500 text-sm mr-1">${estrelasVisual}</span> ${stats.mediaFormatada} <span class="text-slate-500 font-semibold">• ${stats.qtd} ${stats.qtd === 1 ? 'avaliação' : 'avaliações'}</span>`;
+                } else {
+                    estrelasDestaqueEl.innerHTML = `<span class="text-slate-400 font-semibold">Ainda sem avaliações • Seja o primeiro a avaliar!</span>`;
+                }
+            }
+
+            const comentariosEl = document.getElementById('bio-ultimos-comentarios');
+            const acoesAvalEl = document.getElementById('bio-acoes-avaliacoes');
+            if (comentariosEl) {
+                const ultimosDois = stats.comentariosVisiveis.slice(0, 2);
+                if (ultimosDois.length === 0) {
+                    comentariosEl.innerHTML = '';
+                } else {
+                    comentariosEl.innerHTML = ultimosDois.map(av => {
+                        const est = '★'.repeat(av.nota) + '<span class="text-slate-300">' + '★'.repeat(5 - av.nota) + '</span>';
+                        return `
+                            <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-2.5 text-xs">
+                                <div class="flex items-center justify-between mb-0.5">
+                                    <span class="text-amber-500 text-[11px]">${est}</span>
+                                    <span class="text-[10px] text-slate-400">${av.dataStr ? av.dataStr.split('-').reverse().join('/') : ''}</span>
+                                </div>
+                                <p class="text-slate-700 leading-snug">"${av.comentario}"</p>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
+
+            if (acoesAvalEl) {
+                if (stats.qtd > 0) {
+                    acoesAvalEl.classList.remove('hidden');
+                } else {
+                    acoesAvalEl.classList.add('hidden');
+                }
             }
 
             atualizarCoracaoLojaPerfil();
 
             const badgeContainer = document.getElementById('bio-badge-container');
-            if (loja.statusLoja === 'fechado') {
-                badgeContainer.innerHTML = `<span class="bg-red-600 text-white text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider shadow-md">Fechado</span>`;
-            } else {
-                badgeContainer.innerHTML = `<span class="bg-emerald-500 text-slate-950 text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider shadow-md">Aberto Agora</span>`;
-            }
+            const statusBadgeHtml = estaFechado 
+                ? `<span class="inline-flex items-center gap-1.5 bg-red-600/90 backdrop-blur-sm text-white text-[11px] font-extrabold px-3 py-1 rounded-full shadow-sm"><span class="w-2 h-2 rounded-full bg-red-200 animate-pulse"></span> Fechado</span>`
+                : `<span class="inline-flex items-center gap-1.5 bg-emerald-500/90 backdrop-blur-sm text-slate-950 text-[11px] font-extrabold px-3 py-1 rounded-full shadow-sm"><span class="w-2 h-2 rounded-full bg-slate-950 animate-pulse"></span> Aberto</span>`;
 
-            const stats = obterEstatisticasAvaliacoes(loja.id);
-            const resumoBtn = document.getElementById('bio-resumo-avaliacoes');
-            const estrelasDestaque = document.getElementById('bio-estrelas-destaque');
-            const comentariosContainer = document.getElementById('bio-ultimos-comentarios');
-            const acoesContainer = document.getElementById('bio-acoes-avaliacoes');
+            const atendimentoBadgeHtml = `<span class="inline-flex items-center gap-1 bg-white/95 text-slate-800 text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow-sm ml-1.5"><i class="fa-solid ${atendimentoInfo.iconeCard} text-blue-600"></i> ${atendimentoInfo.texto}</span>`;
+            badgeContainer.innerHTML = statusBadgeHtml + atendimentoBadgeHtml;
 
-            if (stats.qtd > 0) {
-                const estrelasCheias = Math.round(stats.media);
-                const estrelasStr = '★'.repeat(estrelasCheias) + '<span class="text-slate-300">' + '★'.repeat(5 - estrelasCheias) + '</span>';
-                resumoBtn.innerHTML = `<span class="text-amber-500">★</span> ${stats.mediaFormatada} <span class="text-slate-500 font-semibold">(${stats.qtd} ${stats.qtd === 1 ? 'avaliação' : 'avaliações'})</span>`;
-                estrelasDestaque.innerHTML = `<span class="text-amber-500 text-sm tracking-tight">${estrelasStr}</span> <span class="text-slate-800 ml-1">${stats.mediaFormatada} de 5</span> <span class="text-slate-400 font-medium">(${stats.qtd} ${stats.qtd === 1 ? 'avaliação' : 'avaliações'})</span>`;
-                acoesContainer.classList.remove('hidden');
-            } else {
-                resumoBtn.innerHTML = `Novo • Avaliar`;
-                estrelasDestaque.innerHTML = `<span class="text-slate-400 font-semibold">Ainda sem avaliações</span>`;
-                acoesContainer.classList.add('hidden');
-            }
+            const igClean = (loja.instagram || '').replace('@', '').trim();
+            const igLink = document.getElementById('bio-instagram-link');
+            igLink.innerText = igClean ? `@${igClean}` : '@instagram';
+            igLink.href = igClean ? `https://instagram.com/${igClean}` : '#';
 
-            if (stats.comentariosVisiveis.length > 0) {
-                const ultimosDois = stats.comentariosVisiveis.slice(0, 2);
-                comentariosContainer.innerHTML = ultimosDois.map(av => {
-                    const estrelasCard = '★'.repeat(av.nota) + '<span class="text-slate-300">' + '★'.repeat(5 - av.nota) + '</span>';
-                    const dataCard = av.dataStr ? av.dataStr.split('-').reverse().join('/') : '';
-                    return `
-                        <div class="bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2 text-xs">
-                            <div class="flex items-center justify-between gap-2">
-                                <span class="text-amber-500 text-[11px]">${estrelasCard}</span>
-                                <span class="text-[10px] text-slate-400">${dataCard}</span>
-                            </div>
-                            <p class="text-slate-700 mt-0.5 leading-relaxed">"${av.comentario}"</p>
-                        </div>
-                    `;
-                }).join('');
-            } else {
-                comentariosContainer.innerHTML = '';
-            }
+            const tel = (loja.whatsapp || '5547999999999').replace(/\D/g, '');
+            document.getElementById('bio-btn-whats').href = `https://wa.me/${tel.startsWith('55') ? tel : '55' + tel}?text=${encodeURIComponent(`Olá *${loja.nome}*! Vim pelo Acha Blumenau Delivery e gostaria de tirar uma dúvida / fazer um pedido.`)}`;
 
-            const pecasDaLoja = produtosData.filter(p => p.storeId === loja.id);
-            document.getElementById('bio-contador-pecas').innerText = `${pecasDaLoja.length} ${pecasDaLoja.length === 1 ? 'produto' : 'produtos'}`;
+            const pecasLoja = produtosData.filter(p => p.storeId === loja.id);
+            document.getElementById('bio-contador-pecas').innerText = `${pecasLoja.length} ${pecasLoja.length === 1 ? 'produto' : 'produtos'}`;
 
-            const secoesLoja = loja.categoriasPersonalizadas || [];
-            renderizarAbasSecoesLoja(pecasDaLoja, secoesLoja, 'todas');
-            renderizarProdutosPorSecaoLoja(pecasDaLoja, secoesLoja, 'todas');
-        }
-
-        function renderizarAbasSecoesLoja(pecasDaLoja, secoesLoja, secaoSelecionada) {
             const tabsContainer = document.getElementById('store-category-tabs');
-            if (!tabsContainer) return;
+            const listaContainer = document.getElementById('lista-produtos-loja');
 
-            const secoesPresentesNosProdutos = [...new Set(pecasDaLoja.map(p => p.categoria).filter(Boolean))];
-            const todasSecoes = [...new Set([...secoesLoja, ...secoesPresentesNosProdutos])];
+            const secoesDaLoja = loja.categoriasPersonalizadas || [];
+            const categoriasPresentes = [...new Set(pecasLoja.map(p => p.categoria || 'Geral'))];
+            const todasCats = [...new Set([...secoesDaLoja, ...categoriasPresentes])];
 
-            let html = `<button onclick="selecionarSecaoLoja('todas')" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition ${secaoSelecionada === 'todas' ? 'bg-blue-600 text-white shadow' : 'text-slate-300 hover:bg-slate-800'}">Todos (${pecasDaLoja.length})</button>`;
-
-            todasSecoes.forEach(sec => {
-                const count = pecasDaLoja.filter(p => p.categoria === sec).length;
-                if (count > 0) {
-                    const isActive = secaoSelecionada === sec;
-                    html += `<button onclick="selecionarSecaoLoja('${sec}')" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition ${isActive ? 'bg-blue-600 text-white shadow' : 'text-slate-300 hover:bg-slate-800'}">${sec} (${count})</button>`;
-                }
-            });
-
-            tabsContainer.innerHTML = html;
-        }
-
-        window.selecionarSecaoLoja = (secao) => {
-            const loja = lojasData.find(l => l.id === lojaAtualId);
-            if (!loja) return;
-            const pecasDaLoja = produtosData.filter(p => p.storeId === loja.id);
-            const secoesLoja = loja.categoriasPersonalizadas || [];
-
-            renderizarAbasSecoesLoja(pecasDaLoja, secoesLoja, secao);
-            renderizarProdutosPorSecaoLoja(pecasDaLoja, secoesLoja, secao);
-        };
-
-        function renderizarProdutosPorSecaoLoja(pecasDaLoja, secoesLoja, secaoFiltro) {
-            const container = document.getElementById('lista-produtos-loja');
-            if (!container) return;
-
-            if (pecasDaLoja.length === 0) {
-                container.innerHTML = `<div class="text-center py-8 text-xs text-slate-400 bg-white rounded-2xl border border-slate-200">Este estabelecimento ainda não cadastrou produtos.</div>`;
+            if (pecasLoja.length === 0) {
+                tabsContainer.innerHTML = '';
+                listaContainer.innerHTML = `<div class="text-center py-8 text-xs text-slate-500 bg-white rounded-2xl border border-slate-200">Este estabelecimento ainda não cadastrou produtos.</div>`;
                 return;
             }
 
-            const secoesPresentesNosProdutos = [...new Set(pecasDaLoja.map(p => p.categoria).filter(Boolean))];
-            const ordemSecoes = [...new Set([...secoesLoja, ...secoesPresentesNosProdutos])];
+            let htmlTabs = `<button onclick="filtrarSecaoLoja('todas')" class="store-tab-btn px-3.5 py-1.5 rounded-xl bg-blue-600 text-white font-bold text-xs flex-shrink-0 transition shadow-sm" data-sec="todas">Tudo (${pecasLoja.length})</button>`;
+            todasCats.forEach(cat => {
+                const count = pecasLoja.filter(p => (p.categoria || 'Geral') === cat).length;
+                htmlTabs += `<button onclick="filtrarSecaoLoja('${cat}')" class="store-tab-btn px-3.5 py-1.5 rounded-xl hover:bg-slate-800 text-slate-300 font-semibold text-xs flex-shrink-0 transition" data-sec="${cat}">${cat} (${count})</button>`;
+            });
+            tabsContainer.innerHTML = htmlTabs;
 
-            const secoesParaRenderizar = secaoFiltro === 'todas' ? ordemSecoes : [secaoFiltro];
-            let htmlFinal = '';
+            renderizarSecoesLoja(pecasLoja, todasCats, 'todas');
+        }
 
-            secoesParaRenderizar.forEach(sec => {
-                const itensDaSecao = pecasDaLoja.filter(p => p.categoria === sec);
-                if (itensDaSecao.length > 0) {
-                    const idGrid = `grid-secao-${sec.replace(/[^a-zA-Z0-9]/g, '_')}`;
-                    htmlFinal += `
-                        <div class="space-y-3">
-                            <h3 class="text-sm font-extrabold text-slate-800 border-b border-slate-200 pb-1.5 flex items-center justify-between">
-                                <span>${sec}</span>
-                                <span class="text-xs font-semibold text-slate-400">${itensDaSecao.length} ${itensDaSecao.length === 1 ? 'item' : 'itens'}</span>
-                            </h3>
-                            <div id="${idGrid}" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 md:gap-4"></div>
-                        </div>
-                    `;
+        window.filtrarSecaoLoja = (secao) => {
+            document.querySelectorAll('.store-tab-btn').forEach(btn => {
+                if (btn.getAttribute('data-sec') === secao) {
+                    btn.className = "store-tab-btn px-3.5 py-1.5 rounded-xl bg-blue-600 text-white font-bold text-xs flex-shrink-0 transition shadow-sm";
+                } else {
+                    btn.className = "store-tab-btn px-3.5 py-1.5 rounded-xl hover:bg-slate-800 text-slate-300 font-semibold text-xs flex-shrink-0 transition";
                 }
             });
 
-            const semSecao = pecasDaLoja.filter(p => !p.categoria || !ordemSecoes.includes(p.categoria));
-            if (semSecao.length > 0 && secaoFiltro === 'todas') {
-                htmlFinal += `
-                    <div class="space-y-3">
-                        <h3 class="text-sm font-extrabold text-slate-800 border-b border-slate-200 pb-1.5">Outros Itens</h3>
-                        <div id="grid-secao-outros" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 md:gap-4"></div>
-                    </div>
-                `;
-            }
+            const loja = lojasData.find(l => l.id === lojaAtualId);
+            const pecasLoja = produtosData.filter(p => p.storeId === lojaAtualId);
+            const secoesDaLoja = loja.categoriasPersonalizadas || [];
+            const categoriasPresentes = [...new Set(pecasLoja.map(p => p.categoria || 'Geral'))];
+            const todasCats = [...new Set([...secoesDaLoja, ...categoriasPresentes])];
 
-            container.innerHTML = htmlFinal;
+            renderizarSecoesLoja(pecasLoja, todasCats, secao);
+        };
 
-            secoesParaRenderizar.forEach(sec => {
-                const itensDaSecao = pecasDaLoja.filter(p => p.categoria === sec);
-                if (itensDaSecao.length > 0) {
-                    const idGrid = `grid-secao-${sec.replace(/[^a-zA-Z0-9]/g, '_')}`;
-                    renderizarCardsPecas(itensDaSecao, idGrid, false);
-                }
+        function renderizarSecoesLoja(pecasLoja, categorias, filtroSecao) {
+            const listaContainer = document.getElementById('lista-produtos-loja');
+            listaContainer.innerHTML = '';
+
+            const catsParaExibir = filtroSecao === 'todas' ? categorias : [filtroSecao];
+
+            catsParaExibir.forEach(cat => {
+                const itensDaCat = pecasLoja.filter(p => (p.categoria || 'Geral') === cat);
+                if (itensDaCat.length === 0) return;
+
+                const secaoDiv = document.createElement('div');
+                secaoDiv.className = "space-y-3";
+                
+                const tituloSecao = document.createElement('h3');
+                tituloSecao.className = "text-xs uppercase font-extrabold text-slate-500 tracking-wider px-1 flex items-center gap-1.5 border-b border-slate-200 pb-2";
+                tituloSecao.innerHTML = `<i class="fa-solid fa-layer-group text-blue-600"></i> ${cat} <span class="text-slate-400 font-normal">(${itensDaCat.length})</span>`;
+                secaoDiv.appendChild(tituloSecao);
+
+                const gridDiv = document.createElement('div');
+                gridDiv.className = "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 md:gap-4";
+                secaoDiv.appendChild(gridDiv);
+
+                listaContainer.appendChild(secaoDiv);
+
+                renderizarCardsPecas(itensDaCat, gridDiv.id = 'grid-sec-' + cat.replace(/[^a-zA-Z0-9]/g, '_'), false);
             });
-
-            if (semSecao.length > 0 && secaoFiltro === 'todas') {
-                renderizarCardsPecas(semSecao, 'grid-secao-outros', false);
-            }
         }
 
         window.copiarLinkLoja = () => {
-            if (!lojaAtualId) return;
             const url = `${window.location.origin}${window.location.pathname}?loja=${lojaAtualId}`;
             navigator.clipboard.writeText(url);
-            showToast("Link da loja copiado!");
+            showToast("Link copiado para compartilhar!");
         };
 
         window.filtrarCategoria = (cat) => {
@@ -4259,79 +4326,74 @@
             filtrarProdutos();
         };
 
-        window.limparBusca = () => {
-            document.getElementById('search-input').value = '';
-            document.getElementById('clear-search').classList.add('hidden');
-            carregarLojasDestaque();
-            filtrarProdutos();
-        };
-
         window.filtrarProdutos = () => {
-            const termo = document.getElementById('search-input').value.toLowerCase().trim();
+            const inputEl = document.getElementById('search-input');
+            const termo = (inputEl ? inputEl.value : '').toLowerCase().trim();
             const clearBtn = document.getElementById('clear-search');
-            if (termo.length > 0) clearBtn.classList.remove('hidden'); else clearBtn.classList.add('hidden');
+            const sortVal = document.getElementById('sort-select').value;
 
-            carregarLojasDestaque();
-
-            const idsLojasAtivas = new Set(lojasData.map(l => l.id));
+            if (clearBtn) {
+                if (termo.length > 0) clearBtn.classList.remove('hidden');
+                else clearBtn.classList.add('hidden');
+            }
 
             let filtrados = produtosData.filter(p => {
-                if (!idsLojasAtivas.has(p.storeId)) return false;
-
                 const lojaRef = lojasData.find(l => l.id === p.storeId);
+                if (!lojaRef) return false;
+
                 if (!lojaAtendeSla(lojaRef)) return false;
 
-                const catEstab = lojaRef ? obterCategoriaEstabelecimento(lojaRef) : '';
-                const tagsLoja = lojaRef ? normalizarTagsLoja(lojaRef.tags) : [];
+                const catEstab = obterCategoriaEstabelecimento(lojaRef);
+                const tagsLoja = normalizarTagsLoja(lojaRef.tags);
                 if (categoriaEstabelecimentoAtiva !== 'todas' && catEstab !== categoriaEstabelecimentoAtiva) {
                     return false;
                 }
 
-                const catProdVitrine = p.categoriaVitrine || p.categoria || '';
-                const matchCat = categoriaAtiva === 'todas' || catProdVitrine === categoriaAtiva;
+                const catItem = p.categoriaVitrine || p.categoria || '';
+                const matchCat = categoriaAtiva === 'todas' || catItem === categoriaAtiva;
                 const matchBusca = termo === '' || 
-                    (p.nome || '').toLowerCase().includes(termo) || 
-                    catProdVitrine.toLowerCase().includes(termo) ||
-                    (p.categoria || '').toLowerCase().includes(termo) ||
-                    (lojaRef && (lojaRef.nome || '').toLowerCase().includes(termo)) ||
-                    (lojaRef && (lojaRef.bairro || '').toLowerCase().includes(termo)) ||
-                    catEstab.toLowerCase().includes(termo) ||
-                    tagsLoja.some(t => t.toLowerCase().includes(termo));
-
+                                   p.nome.toLowerCase().includes(termo) || 
+                                   (lojaRef.nome && lojaRef.nome.toLowerCase().includes(termo)) || 
+                                   (lojaRef.bairro && lojaRef.bairro.toLowerCase().includes(termo)) ||
+                                   catEstab.toLowerCase().includes(termo) ||
+                                   tagsLoja.some(t => t.toLowerCase().includes(termo));
                 return matchCat && matchBusca;
             });
 
-            const sortVal = document.getElementById('sort-select')?.value || 'recentes';
             if (sortVal === 'menor-preco') {
-                filtrados.sort((a, b) => parsePrecoFloat(a.preco) - parsePrecoFloat(b.preco));
+                filtrados.sort((a, b) => (parseFloat(a.preco.replace(',', '.')) || 0) - (parseFloat(b.preco.replace(',', '.')) || 0));
             } else if (sortVal === 'maior-preco') {
-                filtrados.sort((a, b) => parsePrecoFloat(b.preco) - parsePrecoFloat(a.preco));
-            } else {
-                filtrados.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                filtrados.sort((a, b) => (parseFloat(b.preco.replace(',', '.')) || 0) - (parseFloat(a.preco.replace(',', '.')) || 0));
             }
 
-            document.getElementById('resultados-count').innerText = `${filtrados.length} ${filtrados.length === 1 ? 'produto encontrado' : 'produtos encontrados'}`;
+            const countEl = document.getElementById('resultados-count');
+            if (countEl) {
+                countEl.innerText = `${filtrados.length} ${filtrados.length === 1 ? 'produto encontrado' : 'produtos encontrados'}`;
+            }
+
             renderizarCardsPecas(filtrados, 'lista-produtos', true);
+        };
+
+        window.limparBusca = () => {
+            document.getElementById('search-input').value = '';
+            filtrarProdutos();
         };
 
         window.handleAddProduct = async (e) => {
             e.preventDefault();
             if (!usuarioLogado) return;
 
-            const editId = document.getElementById('editProductId').value;
             const nome = document.getElementById('prodName').value.trim();
             const preco = document.getElementById('prodPrice').value.trim();
-            const catVitrine = document.getElementById('prodCatVitrine').value;
+            const categoriaVitrine = document.getElementById('prodCatVitrine').value;
             const categoria = document.getElementById('prodCategory').value;
             const ingredientes = document.getElementById('prodIngredientes').value.trim();
             const foto = document.getElementById('prodImage').value.trim();
+            const editId = document.getElementById('editProductId').value;
 
-            if (!categoria) { showToast("Selecione uma seção no seu perfil."); return; }
-            if (!foto) { showToast("Escolha ou envie uma foto do produto."); return; }
-
-            const gruposSelecionadosIds = [];
-            document.querySelectorAll('input[name="grupoProdutoCheck"]:checked').forEach(cb => {
-                gruposSelecionadosIds.push(cb.value);
+            const gruposIdsSelecionados = [];
+            document.querySelectorAll('input[name="grupoProdutoCheck"]:checked').forEach(chk => {
+                gruposIdsSelecionados.push(chk.value);
             });
 
             const btn = document.getElementById('btn-submit-form');
@@ -4339,23 +4401,26 @@
             btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Salvando...`;
 
             try {
+                const payload = {
+                    nome, preco, categoriaVitrine, categoria, ingredientes, foto,
+                    gruposIds: gruposIdsSelecionados,
+                    storeId: usuarioLogado.uid
+                };
+
                 if (editId) {
-                    await updateDoc(doc(db, "products", editId), {
-                        nome, preco, categoriaVitrine: catVitrine, categoria, ingredientes, foto, gruposIds: gruposSelecionadosIds
-                    });
-                    showToast("Produto atualizado!");
+                    await updateDoc(doc(db, "products", editId), payload);
+                    showToast("Produto atualizado com sucesso!");
                 } else {
-                    await addDoc(collection(db, "products"), {
-                        storeId: usuarioLogado.uid,
-                        nome, preco, categoriaVitrine: catVitrine, categoria, ingredientes, foto, gruposIds: gruposSelecionadosIds,
-                        views: 0, whats: 0, favs: 0, createdAt: Date.now()
-                    });
-                    showToast("Produto publicado na nuvem!");
+                    payload.views = 0; payload.whats = 0; payload.favs = 0; payload.createdAt = Date.now();
+                    await addDoc(collection(db, "products"), payload);
+                    showToast("Produto publicado no cardápio!");
                 }
-                cancelarEdicao();
+
                 await sincronizarBancoDeDados();
                 renderAdminList();
+                cancelarEdicao();
             } catch (err) {
+                console.error(err);
                 showToast("Erro ao salvar produto.");
             } finally {
                 btn.disabled = false;
@@ -4363,32 +4428,66 @@
             }
         };
 
-        window.editarProdutoAdmin = (prodId) => {
-            const p = produtosData.find(item => item.id === prodId);
+        function renderAdminList() {
+            const container = document.getElementById('adminProductList');
+            if (!container || !usuarioLogado) return;
+
+            const meusProdutos = produtosData.filter(p => p.storeId === usuarioLogado.uid);
+            container.innerHTML = '';
+
+            if (meusProdutos.length === 0) {
+                container.innerHTML = `<div class="py-6 text-center text-xs text-slate-400">Nenhum produto cadastrado no seu cardápio ainda.</div>`;
+                return;
+            }
+
+            meusProdutos.forEach(p => {
+                const item = document.createElement('div');
+                item.className = "py-3 flex items-center justify-between gap-3";
+                const catVitrineBadge = p.categoriaVitrine ? `<span class="bg-blue-50 text-blue-700 px-1.5 py-0.5 rounded font-semibold">${p.categoriaVitrine}</span>` : '';
+                const secaoBadge = p.categoria ? `<span class="bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded">${p.categoria}</span>` : '';
+
+                item.innerHTML = `
+                    <div class="flex items-center gap-3 min-w-0">
+                        <img src="${p.foto}" alt="${p.nome}" class="w-11 h-11 rounded-lg object-cover bg-slate-100 shrink-0 border border-slate-100">
+                        <div class="min-w-0">
+                            <h4 class="font-bold text-slate-800 text-xs sm:text-sm truncate">${p.nome}</h4>
+                            <p class="text-emerald-600 font-extrabold text-xs">R$ ${p.preco}</p>
+                            <div class="flex items-center gap-1.5 mt-0.5 flex-wrap text-[10px]">
+                                ${catVitrineBadge} ${secaoBadge}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="prepararEdicao('${p.id}')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs px-2.5 py-1.5 rounded-lg transition">Editar</button>
+                        <button type="button" onclick="excluirProduto('${p.id}')" class="bg-red-50 hover:bg-red-100 text-red-600 font-bold text-xs px-2.5 py-1.5 rounded-lg transition">Excluir</button>
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        window.prepararEdicao = (id) => {
+            const p = produtosData.find(item => item.id === id);
             if (!p) return;
 
             document.getElementById('editProductId').value = p.id;
             document.getElementById('prodName').value = p.nome;
             document.getElementById('prodPrice').value = p.preco;
-            if (p.categoriaVitrine) {
-                document.getElementById('prodCatVitrine').value = p.categoriaVitrine;
-            }
-            document.getElementById('prodCategory').value = p.categoria;
+            document.getElementById('prodCatVitrine').value = p.categoriaVitrine || 'Lanches & Burgers';
+            document.getElementById('prodCategory').value = p.categoria || '';
             document.getElementById('prodIngredientes').value = p.ingredientes || '';
             document.getElementById('prodImage').value = p.foto;
-            if (!p.foto.startsWith('data:')) {
-                document.getElementById('prodImageUrlInput').value = p.foto;
-            }
+            document.getElementById('prodImageUrlInput').value = p.foto;
 
             carregarCheckboxesGruposProduto(p.gruposIds || []);
 
             document.getElementById('form-badge').innerText = "Editando Produto";
-            document.getElementById('form-badge').className = "text-[11px] font-bold uppercase tracking-wider text-amber-600 bg-amber-50 px-2.5 py-0.5 rounded-md";
-            document.getElementById('form-titulo').innerText = "Editar Informações do Produto";
+            document.getElementById('form-titulo').innerText = "Editar Produto do Cardápio";
             document.getElementById('btn-submit-form').innerHTML = `<i class="fa-solid fa-floppy-disk"></i> Salvar Alterações`;
             document.getElementById('btn-cancel-edit').classList.remove('hidden');
 
-            window.scrollTo({ top: document.getElementById('addProductForm').offsetTop - 150, behavior: 'smooth' });
+            const formEl = document.getElementById('addProductForm');
+            window.scrollTo({ top: formEl.offsetTop - 100, behavior: 'smooth' });
         };
 
         window.cancelarEdicao = () => {
@@ -4396,57 +4495,14 @@
             document.getElementById('addProductForm').reset();
             document.getElementById('prodImage').value = 'https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=500&auto=format&fit=crop';
             carregarCheckboxesGruposProduto([]);
-
             document.getElementById('form-badge').innerText = "Novo Produto";
-            document.getElementById('form-badge').className = "text-[11px] font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded-md";
             document.getElementById('form-titulo').innerText = "Cadastrar Item no Cardápio";
             document.getElementById('btn-submit-form').innerHTML = `<i class="fa-solid fa-cloud-arrow-up"></i> Publicar Produto Agora`;
             document.getElementById('btn-cancel-edit').classList.add('hidden');
         };
 
-        function renderAdminList() {
-            const container = document.getElementById('adminProductList');
-            if (!container || !usuarioLogado) return;
-            const meusProdutos = produtosData.filter(p => p.storeId === usuarioLogado.uid);
-            container.innerHTML = '';
-
-            if (meusProdutos.length === 0) {
-                container.innerHTML = `<div class="p-8 text-center text-xs text-slate-400">Nenhum produto cadastrado ainda.</div>`;
-                return;
-            }
-
-            meusProdutos.forEach(p => {
-                const row = document.createElement('div');
-                row.className = "p-4 flex items-center justify-between gap-3 hover:bg-slate-50 transition";
-                const catVitrine = p.categoriaVitrine || p.categoria || 'Geral';
-                row.innerHTML = `
-                    <div class="flex items-center gap-3 min-w-0">
-                        <img src="${p.foto}" class="w-12 h-12 rounded-xl object-cover bg-slate-100 flex-shrink-0">
-                        <div class="min-w-0">
-                            <h4 class="font-bold text-slate-900 text-xs sm:text-sm truncate">${p.nome}</h4>
-                            <p class="text-[11px] text-slate-500">R$ ${p.preco} • ${catVitrine} (${p.categoria})</p>
-                            <div class="flex items-center gap-3 text-[10px] text-slate-400 mt-1 font-medium">
-                                <span><i class="fa-solid fa-eye text-blue-500"></i> ${p.views || 0}</span>
-                                <span><i class="fa-brands fa-whatsapp text-emerald-500"></i> ${p.whats || 0}</span>
-                                <span><i class="fa-solid fa-heart text-red-500"></i> ${p.favs || 0}</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-1.5 shrink-0">
-                        <button onclick="editarProdutoAdmin('${p.id}')" class="text-blue-600 hover:bg-blue-50 p-2 rounded-lg text-xs font-bold transition" title="Editar">
-                            <i class="fa-solid fa-pen"></i>
-                        </button>
-                        <button onclick="removerProdutoAdmin('${p.id}')" class="text-red-500 hover:bg-red-50 p-2 rounded-lg text-xs font-bold transition" title="Excluir">
-                            <i class="fa-solid fa-trash"></i>
-                        </button>
-                    </div>
-                `;
-                container.appendChild(row);
-            });
-        }
-
-        window.removerProdutoAdmin = async (id) => {
-            if (!confirm("Deseja realmente excluir este produto?")) return;
+        window.excluirProduto = async (id) => {
+            if (!confirm("Tem certeza que deseja excluir este produto?")) return;
             try {
                 await deleteDoc(doc(db, "products", id));
                 showToast("Produto excluído!");
