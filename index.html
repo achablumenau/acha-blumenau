@@ -2452,15 +2452,29 @@
         }
 
         window.addEventListener('DOMContentLoaded', async () => {
-            localStorage.removeItem('adminLojaLogadaId');
-            popularSelectCategoriaEstabelecimento();
-            await sincronizarBancoDeDados();
-            const urlParams = new URLSearchParams(window.location.search);
-            const lojaUrl = urlParams.get('loja');
-            if (lojaUrl && lojasData.some(l => l.id === lojaUrl)) {
-                abrirLojaPerfil(lojaUrl);
-            }
-        });
+    localStorage.removeItem('adminLojaLogadaId');
+    popularSelectCategoriaEstabelecimento();
+    await sincronizarBancoDeDados();
+    const urlParams = new URLSearchParams(window.location.search);
+
+    if (urlParams.get('painel') === '1') {
+        document.getElementById('site-main-content')?.classList.add('hidden');
+        document.getElementById('tela-painel-lojista')?.classList.add('hidden');
+        document.getElementById('tela-login-lojista')?.classList.remove('hidden');
+
+        const emailParam = urlParams.get('email');
+        const campoEmailLogin = document.querySelector('#tela-login-lojista input[type="email"]');
+        if (emailParam && campoEmailLogin) {
+            campoEmailLogin.value = emailParam;
+        }
+    } else {
+        const lojaUrl = urlParams.get('loja');
+        if (lojaUrl && lojasData.some(l => l.id === lojaUrl)) {
+            abrirLojaPerfil(lojaUrl);
+        }
+    }
+});
+
         
         window.selecionarFotoRapida = (url, btnElement) => {
             document.getElementById('prodImage').value = url;
